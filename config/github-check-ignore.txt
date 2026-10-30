@@ -1,0 +1,6 @@
+# Folder names (globs) under ~/Projects the weekly GitHub check skips.
+# Media and old copies live in Google Drive, not GitHub; worktree folders are temporary copies.
+Archive
+deliverables
+[0-9]. *
+*-worktrees
