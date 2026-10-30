@@ -111,9 +111,16 @@ def questions() -> list[dict]:
             prop = re.search(r"Proposal: (\S+?)\.?$", rest)
             ask = re.split(r" Options:| Recommendation:", rest, maxsplit=1)[0]
             opts = re.search(r"Options: (.*?)(?= Recommendation:|$)", rest)
+            opt_text = opts.group(1).strip() if opts else ""
+            # "(a) yes, after ...; (b) no, ..." -> [{"key": "a", "text": "yes, after ..."}, ...] for answer buttons
+            parts = re.split(r"\(([a-z])\)\s*", opt_text)
+            choices = [{"key": k, "text": t.strip().rstrip(";. ")} for k, t in zip(parts[1::2], parts[2::2])]
+            rec_text = rec.group(1).strip() if rec else ""
+            rec_key = re.match(r"\(?([a-z])\)", rec_text)
             rows.append({"q": q, "from": who.strip().capitalize(), "date": day, "status": status,
-                         "question": ask.strip(), "options": opts.group(1).strip() if opts else "",
-                         "recommendation": rec.group(1).strip() if rec else "",
+                         "question": ask.strip(), "options": opt_text, "choices": choices,
+                         "rec_key": rec_key.group(1) if rec_key else "",
+                         "recommendation": rec_text,
                          "proposal": prop.group(1) if prop else "", "answer": " ".join(answer.split())})
     rows.sort(key=lambda r: (r["status"] != "open", int(r["q"][1:])))
     return rows
