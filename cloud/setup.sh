@@ -79,6 +79,7 @@ Applies to every project, tool and agent: Claude Code (CLI, desktop, web, cloud 
 - Do: read sites, crawl and handle YouTube with web search/fetch or a remote agent (`yt-dlp` captions in the cloud). Not: the browser pane playing YouTube.
 - Do: hand heavy jobs, long jobs and big fan-outs to cloud agents. Not: local loops that run for hours.
 - Keep every code project in its private GitHub repo (github.com/lovelaceaml-hub) and pushed, so cloud sessions and Codex cloud can start from it. Don't put patient names, DOBs, phones or addresses in repos.
+- Anything that runs on a schedule, in the background or again and again (a refresh, a watcher, a report, a sync, a check) is cloud first too. Before creating one, check the cloud options and use one that can do the job: Claude Code cloud scheduled tasks (they clone repos, run scripts, use connectors and publish or update artifacts, and run with the Mac off), Codex cloud tasks, GitHub Actions. Use a Mac job (a LaunchAgent, a Claude-app scheduled task, cron) only when the job needs the Mac's own files, apps or sign-ins, and say in one line why no cloud option can do it. Do: an hourly dashboard refresh from a GitHub branch as a cloud scheduled task. Not: the same refresh as a Claude-app scheduled task on the Mac (Anthony corrected this on 2026-10-30).
 - Local exceptions, kept light: local app development, dev servers, the iOS simulator, Mac-only apps, files that exist only on the Mac, signed-in browser tasks.
 
 Data
@@ -122,7 +123,7 @@ Codex
 - A hook (`~/.claude/hooks/cloud-first-check.sh`) asks first in Claude Code before heavy local commands. In Codex nothing is blocked (Anthony, 2026-10-30): the hook only adds a reminder, so prefer a Codex cloud task for heavy work and run local heavy work with `nice -n 19`.
 
 Short version for every subagent/helper brief:
-> Cloud first, Anthony's Mac last: run in provider cloud (cloud sessions, remote agents, server-side web search/fetch, Codex cloud), then his cloud services, then his Mac throttled (`nice -n 19`), else ask.
+> Cloud first, Anthony's Mac last, for scheduled and background jobs too (cloud scheduled tasks, Codex cloud, GitHub Actions before any Mac job): run in provider cloud (cloud sessions, remote agents, server-side web search/fetch, Codex cloud), then his cloud services, then his Mac throttled (`nice -n 19`), else ask.
 > Never send a patient's name, DOB, phone, home/mailing address or similar identity details to any cloud; strip them or process locally. Everything else may go.
 > Local browsers only for signed-in tasks, his own apps, or pages the cloud can't reach; max 3 tabs per group, each group in its own new Chrome window under the right profile; work logins via 1Password autofill only; personal credentials live in Apple Passwords (Anthony signs in).
 > OCR goes to the cloud (free options only) whatever the data. No local PDF rendering or video work without asking. Before heavy local work, if 1-minute load > 20, move it to the cloud or ask.
