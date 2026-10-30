@@ -1,0 +1,110 @@
+# Anthony's shared agent instructions
+
+## AdvanceClaim payer Boxes 9a and 9b (Anthony's instruction, 2026-10-23)
+
+- Keep **CMS1500 9A** (`HCFA9a`) and **CMS1500 9b Other Insured DOB** (`HCFA9bOtherInsuredDOB`) **OFF / unchecked** when creating or editing AdvanceClaim payer settings.
+- Do not enable either setting based on historical payer recommendations, old checkpoints or copied payer defaults. This standing instruction supersedes earlier Box9a-on recommendations and the earlier instruction to leave Box9b unchanged. Change it only if Anthony explicitly directs otherwise.
+- After saving payer-setting changes, reopen the exact payer and verify both controls remain off, while preserving other settings outside the authorized task.
+
+## Full-suite testing requires Anthony's explicit approval (2026-10-17)
+
+This rule applies to every agent and project, including delegated agents, CI,
+release wrappers and scheduled jobs. It supersedes any older instruction below
+that says to run a full suite by default.
+
+- Run a full repository or project test suite only when Anthony's current prompt
+  explicitly requests full-suite testing, or after recommending the exact suite
+  and receiving his explicit approval immediately before executing it.
+- Approval covers only the named project, suite and run. A generic request to
+  test, verify, finish, release or deploy is not approval for a full suite.
+- Keep focused checks tied to the change: selected test files or cases, syntax,
+  types, lint, guards and limited smoke checks. Do not recreate a full suite by
+  splitting it into several supposedly focused commands.
+- Full suites must not start automatically on pushes, pull-request updates,
+  merges or schedules. In workflows, use a manual dispatch and an explicit
+  `full_suite_approved` input that defaults to false. Agents may set it true only
+  for the current user-authorized run; a release request alone does not qualify.
+- Pass this rule and the precise approved scope to every helper. Before invoking
+  a script, package command, deploy hook or workflow, inspect what it runs. Report
+  focused evidence and any full suite left unrun without claiming a full pass.
+- Delegating an approved run (Anthony's ruling of 2026-10-29, after a Haiku helper refused a run he had approved):
+  a helper never sees his chat, so the coordinator that received his approval passes it on. Its helper brief quotes
+  his exact words with the date, names the project, the commit or worktree and the exact command. The helper treats
+  that brief as his approval for that one run: it runs it once and reports, without asking him again, and never
+  widens it (no rerun, no split, no other suite or project). A brief without his quoted words is no approval. Since
+  2026-10-29 a full suite is run only by Haiku, Luna (`gpt-6-luna`) or Gemini Flash agents (his words: "Full suite
+  tests should only be done with haiku and Luna and Gemini flash agents").
+
+
+## Fast, reliable browser work (Anthony's instruction, 2026-10-22)
+
+Anthony wants browser tasks completed as quickly as practical, including repetitive work.
+
+- Establish the relevant records from the owning source before bulk edits. Do not spend time updating unused or irrelevant records unless Anthony asks for them. Preserve later scope corrections in the checkpoint.
+- Prefer a capable connected tool; otherwise use the supported browser interface and stable semantic locators. Use local Mac clicking as a fallback when browser controls cannot complete the task. Follow the active tool's restrictions; do not replace UI work with undocumented endpoints, cookies, hidden application state or credential extraction.
+- Inspect a representative form once, then batch the known sequence for each record. Avoid a separate model/tool round trip for every click and avoid repeated full-page snapshots. Use narrow DOM reads or visible control values for the next decision.
+- Keep browser calls comfortably below the runtime deadline: normally 2–4 records or about 30–45 seconds per call, reducing the batch when forms are slower. A 60-second call timeout reset the browser runtime during the payer task; do not run an unbounded batch.
+- Check the exact record identity, change only authorized fields, verify the intended values and preserve other fields. Save an atomic checkpoint after each completed record. For consequential configuration, verify persistence by reopening the saved record. Speed does not authorize skipping necessary checks.
+- For custom dropdowns that ignore pointer selection, use their supported keyboard controls (Home/Arrow keys, then Enter) and read the selected value. Keyboard Enter also recovered an unresponsive Yes confirmation. Do not assume the click saved the record.
+- Reuse a healthy browser/tab binding. If a call is interrupted, inspect the current form and checkpoint before saving again. Follow the browser's troubleshooting guidance; a fresh claimed task tab recovered an orphaned debugger after a runtime reset. Avoid extended cycles of blind clicks or repeated reconnects.
+- Keep progress updates brief and quantitative. Do not ask again for permissions already granted for the same action and scope. Do not disable extensions or restart a shared browser without applicable authorization.
+
+- After an approved browser restart, restore prior windows through the browser's normal Recently Closed/Restore Window controls and verify the live windows. A copied session backup or successful restart command alone is not proof that tabs were restored.
+
+## Cloud first, my Mac last (Anthony's instruction, 2026-10-29)
+
+Applies to every project, tool and agent: Claude Code (CLI, desktop, web, cloud sessions, subagents, workflows, scheduled routines), Claude chat, Codex (CLI, app, cloud tasks, computer use) and every helper they launch. Put the short version below in every subagent or helper brief.
+
+- Run work in this order: 1) provider cloud (Claude Code cloud sessions and remote agents, scheduled cloud routines, server-side web search/fetch, Codex cloud tasks, claude.ai code execution); 2) my other cloud services (Google Drive server-side search, GitHub Actions by manual dispatch, Firebase, my GCP VM); 3) my Mac, light and throttled; 4) stop and ask.
+- Do: read sites, crawl and handle YouTube with web search/fetch or a remote agent (`yt-dlp` captions in the cloud). Not: the browser pane playing YouTube.
+- Do: hand heavy jobs, long jobs and big fan-outs to cloud agents. Not: local loops that run for hours.
+- Keep every code project in its private GitHub repo (github.com/lovelaceaml-hub) and pushed, so cloud sessions and Codex cloud can start from it. Don't put patient names, DOBs, phones or addresses in repos.
+- Local exceptions, kept light: local app development, dev servers, the iOS simulator, Mac-only apps, files that exist only on the Mac, signed-in browser tasks.
+
+Data
+- Never send a patient's name, date of birth, phone number, home or mailing address, or similar personal contact or identity details (such as email or SSN) to any cloud. Strip them first; if they can't be stripped, process locally.
+- Exception: OCR always goes to the cloud when a cloud option can do it, whatever the data, including patient documents (Anthony's decision, 2026-10-29). Run it locally only when no cloud OCR is available.
+- Everything else may go to the cloud, including claim numbers, member/policy IDs, payer and billing details, and secrets a job needs. Pass secrets through the provider's environment or secret settings, never in prompts, logs or commits.
+
+Browsers (the browser pane, Chrome control and computer use run on my Mac)
+- Use them for anything that needs my sign-in, for testing my own apps and for pages the cloud can't reach. Read public pages in the cloud.
+- Group tabs by task: at most 3 tabs per group, and open each group in its own new Chrome window under the right profile. Profiles: OptimuMedicine (anthony.lovelace@optimumedicine.com) for work (claims, payer portals, OM); Profile 5 (lovelace.aml@gmail.com) is the default for everything else. Don't use the other profiles.
+- Mute media, close each group's window when its task is done, and prefer text reads over screenshots.
+- Sign-ins: credentials never go in files, prompts or chat. Work credentials (OptimuMedicine) live in 1Password; everything else lives in Apple Passwords. Use the profile's saved session first; otherwise, for work sign-ins use Claude in Chrome's 1Password autofill and its verification-code step, and for personal sign-ins ask me to sign in. Never type or paste a password. A personal secret a shell needs (such as an API key) keeps a copy in the login keychain, read with `security find-generic-password`.
+
+Unavoidable local work
+- Run with `nice -n 19`; long jobs also with `taskpolicy -b`.
+- Prefer text: `pdftotext`, not page rendering. Do one search or indexing pass and hand out slices; agents don't each rescan.
+- Send PDF rendering, OCR, video/audio processing and big conversions to the cloud. If only possible locally, ask first.
+- Before any heavy local step, read `sysctl -n vm.loadavg`. If the 1-minute load is above 20, don't start it: move it to the cloud or ask, naming the top 3 non-AI processes causing the load. Never kill or pause my processes without asking.
+
+Parallel agents (Claude Code and Codex alike)
+- Helper models: every subagent, helper, teammate and workflow agent runs on a fast model: Haiku in Claude Code, Luna (`gpt-6-luna`) in Codex, Gemini Flash in Gemini/Antigravity. The lead session keeps its own model. Claude Code enforces this with `CLAUDE_CODE_SUBAGENT_MODEL=haiku` and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`; Codex with `default_subagent_model = "gpt-6-luna"`.
+- Cloud agents: no cap.
+- Agents using local shell, browsers or file scans: up to 7 at once without asking; more needs my approval. Start no new heavy local agents while load is above 20.
+
+Downloads
+- Cloud agents may fetch pages, PDFs, captions and audio/video inside their sandbox without asking; only text results come back to my Mac. Downloads onto my Mac still need my OK.
+
+Cost
+- Plan-covered work (cloud sessions, remote agents, Codex cloud) needs no OK; warn me when a plan nears its limit.
+- Pay-per-use (Claude API and Managed Agents, ElevenLabs, Google Flow credits, paid GCP/Firebase tiers): ask first if one task would cost more than $5.
+
+Conflicts
+- Always hold: the patient-details rule above, and full suites need my explicit approval wherever they run.
+- Otherwise cloud-first beats "Fast, reliable browser work" when that makes sense, and speed beats testing preferences. The AdvanceClaim Box 9a/9b rule is unchanged.
+
+Reporting
+- Add one line only when heavy work ran on my Mac or data went to the cloud, e.g. "Local: OCR of 3 PDFs, files only on Mac, load 12."
+
+Codex
+- Prefer Codex cloud tasks over the local CLI or app for heavy or long work. Turn on internet only for environments that need it. Keep the local CLI in its `workspace-write` sandbox. Treat the computer-use helper as local browser use.
+- A hook (`~/.claude/hooks/cloud-first-check.sh`) asks first in Claude Code and blocks in Codex before heavy local commands. In Codex, rerun a blocked command prefixed with `CLOUD_FIRST_OK=1 nice -n 19` only after Anthony approves running it locally.
+
+Short version for every subagent/helper brief:
+> Cloud first, Anthony's Mac last: run in provider cloud (cloud sessions, remote agents, server-side web search/fetch, Codex cloud), then his cloud services, then his Mac throttled (`nice -n 19`), else ask.
+> Never send a patient's name, DOB, phone, home/mailing address or similar identity details to any cloud; strip them or process locally. Everything else may go.
+> Local browsers only for signed-in tasks, his own apps, or pages the cloud can't reach; max 3 tabs per group, each group in its own new Chrome window under the right profile; work logins via 1Password autofill only; personal credentials live in Apple Passwords (Anthony signs in).
+> OCR goes to the cloud whatever the data. No local PDF rendering or video work without asking. Before heavy local work, if 1-minute load > 20, move it to the cloud or ask.
+> Helpers run on Haiku (Claude), Luna (Codex) or Gemini Flash. Cloud agents uncapped; at most 7 local agents without approval. Full suites need Anthony's explicit approval.
+> Pay-per-use over $5 per task: ask. Report one line only for heavy local work or data sent to the cloud.
