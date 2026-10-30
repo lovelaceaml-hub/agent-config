@@ -119,7 +119,7 @@ Reporting
 
 Codex
 - Prefer Codex cloud tasks over the local CLI or app for heavy or long work. Turn on internet only for environments that need it. Keep the local CLI in its `workspace-write` sandbox. Treat the computer-use helper as local browser use.
-- A hook (`~/.claude/hooks/cloud-first-check.sh`) asks first in Claude Code and blocks in Codex before heavy local commands. In Codex, rerun a blocked command prefixed with `CLOUD_FIRST_OK=1 nice -n 19` only after Anthony approves running it locally.
+- A hook (`~/.claude/hooks/cloud-first-check.sh`) asks first in Claude Code before heavy local commands. In Codex nothing is blocked (Anthony, 2026-10-30): the hook only adds a reminder, so prefer a Codex cloud task for heavy work and run local heavy work with `nice -n 19`.
 
 Short version for every subagent/helper brief:
 > Cloud first, Anthony's Mac last: run in provider cloud (cloud sessions, remote agents, server-side web search/fetch, Codex cloud), then his cloud services, then his Mac throttled (`nice -n 19`), else ask.

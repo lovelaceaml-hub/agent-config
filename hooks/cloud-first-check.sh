@@ -4,9 +4,9 @@
 # rendering, video/audio, media downloads, big conversions) and reports the
 # 1-minute load plus the top non-AI processes. Light commands pass through;
 # when load is above the threshold they get a reminder for the model only.
-# Usage: cloud-first-check.sh [claude|codex]. Codex hooks cannot "ask", so in
-# codex mode heavy commands are denied until Anthony approves; the agent then
-# reruns them prefixed with CLOUD_FIRST_OK=1.
+# Usage: cloud-first-check.sh [claude|codex]. Codex hooks cannot "ask", and
+# Anthony wants nothing blocked in Codex (2026-10-30), so in codex mode heavy
+# commands run and Codex only gets the reminder as context.
 
 THRESHOLD=20
 mode=${1:-claude}
@@ -32,12 +32,12 @@ top_procs() {
 
 if printf '%s' "$cmd" | grep -qE "$heavy_re" || printf '%s' "$cmd" | grep -qE "$heavy_scripts_re"; then
   reason="Cloud-first rule: this looks like heavy local work (OCR, PDF rendering, media or big conversion). Prefer a remote/cloud agent. Load now ${load} (threshold ${THRESHOLD}). Top non-AI processes: $(top_procs)."
-  decision=ask
   if [ "$mode" = codex ]; then
-    decision=deny
-    reason="$reason Move it to a Codex cloud task, or ask Anthony; if he approves running it locally, rerun prefixed with CLOUD_FIRST_OK=1 nice -n 19."
+    jq -n --arg c "$reason Prefer a Codex cloud task next time; if it runs here, use nice -n 19." \
+      '{hookSpecificOutput:{hookEventName:"PreToolUse",additionalContext:$c}}'
+  else
+    jq -n --arg r "$reason" '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:"ask",permissionDecisionReason:$r}}'
   fi
-  jq -n --arg d "$decision" --arg r "$reason" '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:$d,permissionDecisionReason:$r}}'
   exit 0
 fi
 
