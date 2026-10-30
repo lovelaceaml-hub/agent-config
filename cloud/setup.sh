@@ -83,7 +83,7 @@ Applies to every project, tool and agent: Claude Code (CLI, desktop, web, cloud 
 
 Data
 - Never send a patient's name, date of birth, phone number, home or mailing address, or similar personal contact or identity details (such as email or SSN) to any cloud. Strip them first; if they can't be stripped, process locally.
-- Exception: OCR always goes to the cloud when a cloud option can do it, whatever the data, including patient documents (Anthony's decision, 2026-10-29). Run it locally only when no cloud OCR is available.
+- Exception: OCR goes to the cloud when a free cloud option can do it, whatever the data, including patient documents (Anthony's decisions, 2026-10-29 and 2026-10-30). Free means already covered: Google Drive's built-in OCR, or Claude or Codex reading the file in a plan-covered session. No paid OCR services (Document AI, Textract, Azure, Mistral). Run it locally only when no free cloud OCR can do the job.
 - Everything else may go to the cloud, including claim numbers, member/policy IDs, payer and billing details, and secrets a job needs. Pass secrets through the provider's environment or secret settings, never in prompts, logs or commits.
 
 Browsers (the browser pane, Chrome control and computer use run on my Mac)
@@ -125,7 +125,7 @@ Short version for every subagent/helper brief:
 > Cloud first, Anthony's Mac last: run in provider cloud (cloud sessions, remote agents, server-side web search/fetch, Codex cloud), then his cloud services, then his Mac throttled (`nice -n 19`), else ask.
 > Never send a patient's name, DOB, phone, home/mailing address or similar identity details to any cloud; strip them or process locally. Everything else may go.
 > Local browsers only for signed-in tasks, his own apps, or pages the cloud can't reach; max 3 tabs per group, each group in its own new Chrome window under the right profile; work logins via 1Password autofill only; personal credentials live in Apple Passwords (Anthony signs in).
-> OCR goes to the cloud whatever the data. No local PDF rendering or video work without asking. Before heavy local work, if 1-minute load > 20, move it to the cloud or ask.
+> OCR goes to the cloud (free options only) whatever the data. No local PDF rendering or video work without asking. Before heavy local work, if 1-minute load > 20, move it to the cloud or ask.
 > Helpers run on Haiku (Claude), Luna (Codex) or Gemini Flash. Cloud agents uncapped; at most 7 local agents without approval. Full suites need Anthony's explicit approval.
 > Pay-per-use over $5 per task: ask. Report one line only for heavy local work or data sent to the cloud.
 EOF_ANTHONY_RULES
