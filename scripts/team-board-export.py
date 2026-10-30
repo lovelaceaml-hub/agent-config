@@ -9,6 +9,8 @@ team-board branch into that checkout and reads it with git (cloud sessions have 
 the `gh` CLI. Standard library otherwise. The board holds no patient details (team/RULES.md), and nothing here adds
 any: questions, proposal titles and commit subjects only.
 """
+from __future__ import annotations
+
 import datetime as dt
 import json
 import re
@@ -18,30 +20,40 @@ from pathlib import Path
 
 REPO = "lovelaceaml-hub/om-revenue-cycle-management"
 BRANCH = "team-board"
-# The team roster: name, commit-subject prefix, log/TASKS key, where and when it runs, what it does.
+# The team roster: name, commit-subject prefix, log key, where, schedule in Pacific time, what it owns, how often it
+# runs (hours) and its daily window in Pacific hours [start, end) (0, 24 = all day). Mirrors team/RULES.md and
+# docs/HAIKU-TEAM.md in the om-revenue-cycle-management repo.
 ROSTER = [
-    ("Coordinator", r"^coordinator\b", "coordinator", "Cloud", 47,
-     "Assigns each worker its next tasks, keeps them off each other and rewrites the board."),
-    ("Code health", r"^code[ -]health\b", "code-health", "Cloud", 5,
-     "Fixes small mistakes: docs that no longer match the code, unused code, small bugs."),
-    ("Docs keeper", r"^docs[ -]keeper\b", "docs-keeper", "Cloud", 12,
-     "Keeps every doc current and consistent with the code and the newest decisions."),
-    ("Test watcher", r"^test[ -]watcher\b", "test-watcher", "Cloud", 20,
-     "Runs the focused tests for whatever changed recently."),
-    ("Docs consolidator", r"^docs[ -]consolidator\b", "docs-consolidator", "Cloud", 27,
-     "Merges repeated docs so each fact lives in one place, and trims bloat."),
-    ("Researcher", r"^researcher\b", "researcher", "Cloud", 35,
-     "Writes a sourced one-page note on an open question."),
-    ("Refactorer", r"^refactorer\b", "refactorer", "Cloud", 42,
-     "Makes small refactors that keep behavior exactly the same."),
-    ("Project scout", r"^scout\b", "scout", "Cloud", 50,
-     "Proposes new projects in a ranked list; never starts one."),
-    ("Merge gate", r"^(merge[ -])?gate\b", "gate", "Mac", 40,
-     "Merges a fix into the live code only when it is small and every check passes."),
-    ("Figures checker", r"^figures?([ -]checker)?\b", "figures-checker", "Mac", 40,
-     "Reruns the read-only report checks against the bank totals."),
+    ("Coordinator", r"^coordinator\b", "coordinator", "Cloud", "Hourly",
+     "Assigns every worker its next task, stops overlaps and rewrites the board.", 1, 0, 24),
+    ("Chief of staff", r"^chief[ -]of[ -]staff\b", "chief-of-staff", "Cloud", "5:30 AM and 4:30 PM",
+     "Writes your two-minute brief: what to decide, what to do next, what got done.", 12, 5, 17),
+    ("Payer & rules watcher", r"^payer[ -](and[ -]rules[ -])?watcher\b", "payer-watcher", "Cloud", "Every 2 h, 5 AM to 5 PM",
+     "Watches payer bulletins, CMS, Medicaid, TRICARE and VA for changes that affect your billing.", 2, 5, 17),
+    ("Improvement researcher", r"^improvement[ -]researcher\b", "improvement-researcher", "Cloud", "6 AM, 11 AM, 3 PM",
+     "Finds better methods, benchmarks and tools for your revenue cycle work.", 5, 6, 16),
+    ("Backlog researcher", r"^researcher\b", "researcher", "Cloud", "Hourly, 5 AM to 5 PM",
+     "Answers open backlog items with sourced one-page notes.", 1, 5, 17),
+    ("Project scout", r"^scout\b", "scout", "Cloud", "Every 3 h, 5 AM to 5 PM",
+     "Turns research and the backlog into one ranked list of projects.", 3, 5, 17),
+    ("Builder", r"^builder\b", "builder", "Cloud", "Every 2 h, 6 AM to 6 PM",
+     "Builds the top small project you have not declined.", 2, 6, 18),
+    ("Code health", r"^code[ -]health\b", "code-health", "Cloud", "Every 2 h",
+     "Correctness: bugs, failing tests and errors.", 2, 0, 24),
+    ("Test watcher", r"^test[ -]watcher\b", "test-watcher", "Cloud", "Every 2 h",
+     "Runs focused tests on new changes and writes missing tests.", 2, 0, 24),
+    ("Refactorer", r"^refactorer\b", "refactorer", "Cloud", "Hourly, 6 PM to 4 AM",
+     "Structure: duplication, long functions, unclear names, dead code.", 1, 18, 4),
+    ("Docs keeper", r"^docs[ -]keeper\b", "docs-keeper", "Cloud", "Every 2 h",
+     "Keeps every doc accurate against the code and your latest decisions.", 2, 0, 24),
+    ("Docs consolidator", r"^docs[ -]consolidator\b", "docs-consolidator", "Cloud", "Every 2 h, 6 PM to 4 AM",
+     "Keeps each fact in one place; merges repeated docs.", 2, 18, 4),
+    ("Merge gate", r"^(merge[ -])?gate\b", "merge-gate", "Cloud", "Hourly",
+     "The only one that merges fixes into the live code, after its checks and tests.", 1, 0, 24),
+    ("Figures checker", r"^figures?([ -]checker)?\b", "figures-checker", "Mac", "Hourly at :40 (Mac job)",
+     "Checks report figures against the bank totals.", 1, 0, 24),
 ]
-WORKERS = [(pat, name) for name, pat, *_ in ROSTER]
+WORKERS = [(r[1], r[0]) for r in ROSTER]
 
 
 def clean(md: str) -> str:
@@ -158,10 +170,14 @@ def agents() -> list[dict]:
     logs = set(board_listing("log"))
     tasks_md = file_text("TASKS.md")
     rows = []
-    for name, _pat, key, where, minute, role in ROSTER:
+    for name, _pat, key, where, schedule, role, every_h, w0, w1 in ROSTER:
         last_head, last_report = "", ""
-        if f"{key}.md" in logs:
-            text = file_text(f"log/{key}.md")
+        if key == "merge-gate" and "merge-gate.md" not in logs and "gate.md" in logs:
+            key_file = "gate.md"
+        else:
+            key_file = f"{key}.md"
+        if key_file in logs:
+            text = file_text(f"log/{key_file}")
             entries = re.split(r"\n(?=### )", text.strip())
             entry = next((e for e in entries if e.startswith("### ")), "")
             if entry:
@@ -170,7 +186,8 @@ def agents() -> list[dict]:
                 last_report = clean(body)[:1200]
         sec = re.search(rf"^## {re.escape(key)}\s*\n(.*?)(?=^## |\Z)", tasks_md, re.M | re.S)
         nxt = clean(sec.group(1))[:800] if sec else ""
-        rows.append({"agent": name, "key": key, "where": where, "minute": minute, "role": role,
+        rows.append({"agent": name, "key": key, "where": where, "schedule": schedule, "role": role,
+                     "every_hours": every_h, "window_start": w0, "window_end": w1,
                      "last_report_at": last_head, "last_report": last_report, "next": nxt})
     return rows
 
@@ -186,6 +203,45 @@ def gate() -> list[dict]:
     return rows
 
 
+def board_file(name: str) -> str:
+    return file_text(name) if name in board_listing_root() else ""
+
+
+def board_listing_root() -> list[str]:
+    if GIT_DIR:
+        return git("ls-tree", "--name-only", f"refs/remotes/origin/{BRANCH}").split()
+    return [e["name"] for e in json.loads(gh(f"repos/{REPO}/contents?ref={BRANCH}"))]
+
+
+def brief() -> list[dict]:
+    """The chief of staff's brief as rows: one per section line."""
+    text, rows, section, title = board_file("BRIEF.md"), [], "", ""
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("# "):
+            title = s[2:].strip()
+        elif s.startswith("## "):
+            section = s[3:].strip()
+        elif s and section:
+            rows.append({"n": len(rows) + 1, "title": title, "section": section, "text": clean(s)})
+        elif s and not section and title:
+            rows.append({"n": len(rows) + 1, "title": title, "section": "Headline", "text": clean(s)})
+    return rows
+
+
+def updates() -> list[dict]:
+    """UPDATES.md entries: number, who, date, title and the labelled lines under each."""
+    rows = []
+    for m in re.finditer(r"^### (U\d+) \(([^,]+), (\d{4}-\d{2}-\d{2})\) (.*?)\n(.*?)(?=^### |^## |\Z)",
+                         board_file("UPDATES.md"), re.M | re.S):
+        uid, who, day, title, body = m.groups()
+        fields = dict(re.findall(r"\*\*([^*]+)\*\*:?\s*(.*?)(?=\n\*\*|\n-\s\*\*|\Z)", body, re.S))
+        rows.append({"id": uid, "from": who.strip(), "date": day, "title": clean(title),
+                     "body": clean(body)[:1500], "todo": clean(fields.get("What to do", fields.get("Suggested step", "")))[:400]})
+    rows.sort(key=lambda r: -int(r["id"][1:]))
+    return rows
+
+
 def main() -> None:
     global GIT_DIR
     out = Path(sys.argv[1])
@@ -194,7 +250,7 @@ def main() -> None:
         git("fetch", "-q", "origin", f"+refs/heads/{BRANCH}:refs/remotes/origin/{BRANCH}")
     out.mkdir(parents=True, exist_ok=True)
     for name, rows in (("questions", questions()), ("ranked", ranked()), ("activity", activity()),
-                       ("agents", agents()), ("gate", gate())):
+                       ("agents", agents()), ("gate", gate()), ("brief", brief()), ("updates", updates())):
         (out / f"{name}.json").write_text(json.dumps(rows, indent=1))
         print(f"{name}: {len(rows)} rows")
 
