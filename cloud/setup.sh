@@ -106,7 +106,7 @@ Parallel agents (Claude Code and Codex alike)
 
 Downloads
 - Cloud agents may fetch pages, PDFs, captions and audio/video inside their sandbox without asking; only text results come back to my Mac. Downloads onto my Mac still need my OK.
-- Exception: a file Anthony asks for (an MP3, video, image or document he wants to keep) is always given to him as the actual file, never only a cloud link; asking for it is his OK to download it. Cloud agents and ChatGPT hand back the file itself as an attachment or download.
+- Exception: a file Anthony asks for (an MP3, video, image or document) is always given to him as the actual file in the chat (an attachment he can download), never only a cloud link; asking for it is his OK to fetch it. This applies to ChatGPT Work and Codex on the Mac, Claude, and cloud agents. Don't leave a copy on the Mac unless he asks: fetch it to a temporary folder, attach it, then delete the temporary copy.
 
 Cost
 - Plan-covered work (cloud sessions, remote agents, Codex cloud) needs no OK; warn me when a plan nears its limit.
