@@ -86,6 +86,7 @@ Parallel agents (Claude Code and Codex alike)
 
 Downloads
 - Cloud agents may fetch pages, PDFs, captions and audio/video inside their sandbox without asking; only text results come back to my Mac. Downloads onto my Mac still need my OK.
+- Exception: a file Anthony asks for (an MP3, video, image or document he wants to keep) is always given to him as the actual file, never only a cloud link; asking for it is his OK to download it. Cloud agents and ChatGPT hand back the file itself as an attachment or download.
 
 Cost
 - Plan-covered work (cloud sessions, remote agents, Codex cloud) needs no OK; warn me when a plan nears its limit.
@@ -109,3 +110,13 @@ Short version for every subagent/helper brief:
 > OCR goes to the cloud (free options only) whatever the data. No local PDF rendering or video work without asking. Before heavy local work, if 1-minute load > 20, move it to the cloud or ask.
 > Helpers run on Haiku (Claude), Luna (Codex) or Gemini Flash. Cloud agents uncapped; at most 7 local agents without approval. Full suites need Anthony's explicit approval.
 > Pay-per-use over $5 per task: ask. Report one line only for heavy local work or data sent to the cloud.
+
+## Audio and media files reach Anthony as files (Anthony's instruction, 2026-10-30)
+
+- When Anthony asks for audio (ElevenLabs speech, music, sound effects), a video or an image, make it with the
+  `media-studio` MCP tools (Claude Code and Codex both have them). They save the real file on the Mac:
+  `~/Music/AI Audio/<project>/`, `~/Movies/AI Videos/<project>/`, `~/Pictures/AI Images/<project>/`.
+- Hand him the file itself, never only a cloud or ElevenLabs link: in Claude Code send it with `SendUserFile`
+  (it reaches his phone too); in Codex give the clickable absolute path. A link alone does not count as delivered.
+- If the ElevenLabs key is refused (401), tell him to replace it with
+  `security add-generic-password -U -a anthony -s image-studio-elevenlabs -w` (it asks for the key), then retry.
