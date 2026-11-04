@@ -19,7 +19,7 @@ support, Vercel, OpenAI, Firebase). Every figure carries a mark:
    eat into the weekly limit he keeps hitting. GitHub Actions minutes are separate and free up to a monthly allowance.
 2. **Keep three kinds of job on the Mac:** signed-in browser work (payer portals), anything that touches patient
    identity details, and files that exist only on the Mac. Everything else in the 41 LaunchAgents is a candidate.
-3. **Biggest quick RAM wins:** fewer open Chrome profiles plus Memory Saver, quitting unused Electron apps (Zoom,
+3. **Biggest quick RAM wins (updated 2026-11-04, see 9a):** fewer Claude sessions and fewer duplicate MCP servers per session; fewer open Chrome profiles plus Memory Saver, quitting unused Electron apps (Zoom,
    Signal, ChatGPT when idle), and turning off vendor background helpers. **Biggest disk wins:** OneDrive and Google
    Drive online-only, Claude/Codex transcript cleanup, Messages attachments in iCloud.
 4. **Remove from the Mac:** Gemini CLI (stopped serving individual accounts on 2026-06-18), Jules (shuts down
@@ -53,9 +53,10 @@ yellow or red, macOS swaps and everything slows.
 
 | # | Action | RAM saved | Disk saved | His time | Cost |
 |---|---|---|---|---|---|
+| 0 | **Claude sessions** (section 9a): turn off unused MCP servers, run fewer local sessions at once, send long work to cloud sessions, restart long sessions, close idle Code-tab sessions | MCP copies measured at about 1 GB per session in one report ◐; Claude Code, the Claude app and Chrome each use 1.3–1.7 GB on his Mac | — | 10 min | $0 |
 | 1 | **Chrome:** Settings > Performance > Memory Saver = Maximum; Energy Saver on; keep only the two profiles the rules use (OptimuMedicine, Profile 5) open; remove unused extensions | Memory Saver: Google claimed up to 40% at launch, a later test measured about 38% on Maximum ◐; each closed profile window 200–500 MB ○ | small | 5 min | $0 |
 | 2 | **Quit idle Electron apps and stop launch-at-login:** Zoom, Signal, ChatGPT desktop (keep the Codex app or CLI, not both) | 300–800 MB each while open ○ | — | 5 min | $0 |
-| 3 | **Audit the 41 LaunchAgents** (commands in section 7). Turn off vendor helpers he doesn't need in System Settings > General > Login Items & Extensions > Allow in the Background; move his own script jobs per section 2 | 30–200 MB per resident job ○, plus fewer CPU spikes; often 0.5–2 GB total ○ | logs and caches | 30–60 min with an agent preparing the list | $0 (Actions free minutes; Claude plan) |
+| 3 | **Audit the 41 LaunchAgents** (commands in section 7). Turn off vendor helpers he doesn't need in System Settings > General > Login Items & Extensions > Allow in the Background; move his own script jobs per section 2 | Measured on his Mac 2026-11-04: all background jobs together use about 610 MB, so the RAM win is small; the gain is fewer CPU spikes and OneDrive churn (section 9b) | logs and caches | 30–60 min with an agent preparing the list | $0 (Actions free minutes; Claude plan) |
 | 4 | **Remove redundant AI tools:** Gemini CLI, Jules, Copilot CLI (section 5) | Only while they run; mainly fewer updaters ○ | 0.2–1 GB each ○ | 10 min | $0 |
 | 5 | **OneDrive:** right-click big folders > Free up space; keep Files On-Demand on ✔ | Little | Full size of those folders | 5 min | $0 |
 | 6 | **Google Drive for desktop:** Settings > Preferences > Google Drive > Stream files (not Mirror) ◐ | Little | Full size of mirrored files | 5 min | $0 |
@@ -179,7 +180,177 @@ Items to fix or decide:
 9. **Keychain copy of all logins** (his chosen risk, recorded in the script). It matters for migration only because
    it is another reason not to copy those logins into cloud secrets for browser jobs.
 
-## 9. Not verified in this session
+## 9. Second round (2026-11-04, Opus helpers)
+
+Four questions from the follow-up. The helpers ran on Opus as Anthony asked for this round. This cloud session has
+no setting that forces Haiku, so the Opus choice held.
+
+### 9a. What actually lowers memory for Claude Code, the Claude app and Chrome
+
+Measured on his Mac: background jobs total about 610 MB, while Claude Code sessions, the Claude app and Chrome use
+about 1.3–1.7 GB each. So these three are where the RAM is, not the LaunchAgents. Section 3's LaunchAgent item
+moves down accordingly.
+
+**Claude Code (terminal), ranked by measured effect**
+
+1. **Cut duplicate MCP servers.** This is the biggest measured lever. Every session starts its own copy of every
+   local (stdio) MCP server.
+   - A Mac user with 4 sessions measured about 1.9 GB in MCP servers against 1.7 GB in the Claude Code processes
+     themselves ◐ ([issue 28860](https://github.com/anthropics/claude-code/issues/28860)).
+   - Another user measured each server at 120–190 MB, about 1 GB per session. Moving them to one shared HTTP server
+     cost 42 MB in total ◐ ([issue 99831](https://github.com/anthropics/claude-code/issues/99831), open).
+   - Fixes: turn off unused servers in `/mcp`; prefer `"type": "http"` servers that run once for all sessions; check
+     `ps` for MCP processes left behind by closed sessions. One report found about 470 of them
+     ([issue 79567](https://github.com/anthropics/claude-code/issues/79567), seen in search only).
+   - `claude --safe-mode` starts a session without MCP, plugins and hooks, to see what they cost ✔
+     ([troubleshooting](https://code.claude.com/docs/en/troubleshooting)).
+2. **Fewer sessions at once.** Memory grows with sessions × MCP servers (same issues). Heavy or long work goes to cloud
+   sessions (`claude --cloud` or claude.ai/code), which "run on cloud infrastructure instead of on your machine" ✔
+   ([on the web](https://code.claude.com/docs/en/claude-code-on-the-web)). Only the browser tab stays on the Mac.
+3. **Restart long sessions.** The docs warn when the heap passes 2.5 GB and advise restarting between major tasks
+   (`claude --continue` picks up where it left off). `/compact` also frees memory ✔ (troubleshooting). No measured
+   figure for `/compact` or `/clear`.
+4. **Keep it updated.** Releases 2.1.310–2.1.318 fixed several memory leaks: macOS Bash output, many plugins,
+   subagent results ✔ ([changelog](https://code.claude.com/docs/en/changelog)). No figures given.
+5. **Not a fix:** `NODE_OPTIONS=--max-old-space-size` doesn't apply to the native binary, and a cap would only make
+   it crash sooner ◐ ([issue 20777](https://github.com/anthropics/claude-code/issues/20777)).
+
+**Claude desktop app**
+
+1. **Close or archive Code-tab sessions you aren't using.**
+   - One user saw each session as its own process at 200–500 MB, plus its own MCP servers ◐ (issue 99831); this is
+     not confirmed by Anthropic.
+   - A Windows report says closed sessions kept their MCP servers running, about 10 GB across 121 processes ◐
+     ([issue 101376](https://github.com/anthropics/claude-code/issues/101376), seen in search only).
+2. **Same MCP cuts as above.** The Code tab also loads servers from `claude_desktop_config.json` ✔
+   ([desktop](https://code.claude.com/docs/en/desktop)), so check both lists.
+3. **Expect a baseline.** One idle measurement was 1.18 GB across 9 processes, on Windows ◐
+   ([issue 40633](https://github.com/anthropics/claude-code/issues/40633)). Reports of growth over many hours (from
+   mirror sites, unconfirmed) point to **relaunching it once a day**.
+4. **Long tasks: pick Cloud in the environment selector** instead of Local ✔.
+
+**Chrome**
+
+1. **Memory Saver on Maximum.**
+   - Google's launch claim was "up to 40% and 10GB less" ◐; Engadget reported up to 30% ◐. Savings depend on how
+     many tabs sit idle.
+   - "Balanced" discards tabs only under memory pressure, so it saves less ◐.
+   - A discarded tab frees about 90–95% of its memory, per an extension vendor's test ◐
+     ([Supercharge](https://www.superchargebrowser.com/library/chrome-native-memory-saver-review/)).
+2. **Find the heavy tabs.** Hover over a tab to see its memory (Chrome 119+) ◐
+   ([9to5Google](https://9to5google.com/2023/11/07/chrome-tab-memory-usage/)). Window > Task Manager lists every tab,
+   extension and profile process. chrome://discards discards tabs by hand.
+3. **Close the profiles and extensions he doesn't need.** No trustworthy per-profile or per-extension figure exists;
+   read the real numbers in Chrome's Task Manager ○.
+4. **The claude.ai/code tab** for cloud sessions is one more tab; it replaces a local session that also runs MCP
+   servers ○.
+
+### 9b. OneDrive re-reading 33,938 files: keep program output out of the synced library
+
+The library is small by Microsoft's measure: keep it under about 300,000 items, and a rollout to 1,000,000 began
+2026-04-22 ◐ ([restrictions page](https://support.microsoft.com/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa)).
+The re-reads come from constant writes, not size. Microsoft documents a full sync only after a reset or unlink ◐;
+reports that touching many files sets off a re-scan are community-only ◐.
+
+Ranked fixes:
+
+1. **Move working folders out.** Repos, virtual envs, `node_modules`, caches, logs and script output go in
+   `~/Projects` (or `~/Automation`), outside `~/Library/CloudStorage/OneDrive-*`. Only finished reports go into
+   OneDrive. This fixes the cause and needs no admin. **A symlink doesn't help:** "OneDrive doesn't support syncing
+   using symbolic links or junction points" ◐ (restrictions page).
+2. **Write to a staging folder, then one move.** Scripts write to `~/Projects/<job>/out/`. When a report is final, a
+   single `mv` puts it in the synced folder, so OneDrive sees one new file instead of many rewrites. ○ No Microsoft
+   page describes how the Mac client handles moves; that this calms it is my expectation, not documented.
+3. **Publish straight to SharePoint and skip the synced folder:**
+   - **rclone, one-shot:** `rclone copy out/ <remote>:Reports` with the `onedrive` backend pointed at the SharePoint
+     site's document library. It runs no daemon and keeps no local copy. Set `drive_id` so it can't pick the wrong
+     library ◐ ([rclone forum](https://forum.rclone.org/t/rclone-onedrive-forcing-documents-drive-selection/50592),
+     [rclone docs](https://rclone.org/onedrive/)).
+   - **Microsoft Graph upload** from a script or GitHub Actions: `PUT /drives/{id}/items/{parent}:/{name}:/content`
+     for small files, an upload session for large ones ◐. Use an app registration with **`Sites.Selected`**, which can
+     reach only the sites an admin grants it ◐ ([Microsoft 365 dev blog](https://devblogs.microsoft.com/microsoft365dev/controlling-app-access-on-specific-sharepoint-site-collections/)).
+     In Actions, the tenant ID, client ID and secret go in Actions secrets.
+   - **Power Automate** "Create file" works but fails when the name already exists and struggles near 70–100 MB ◐.
+4. **Choose Folders (selective sync)** only stops cloud folders coming down. It doesn't stop local writes inside the
+   synced folder from uploading ◐ ([Microsoft](https://support.microsoft.com/en-us/office/choose-which-onedrive-folders-to-sync-to-your-computer-62539dc7-bc9e-4091-8863-b6833cc2ee88)).
+5. **Admin exclusions** (needs the Microsoft 365 admin): blocking file types in the SharePoint admin center blocks
+   upload only and takes about 8 hours ◐ ([Learn](https://learn.microsoft.com/en-us/onedrive/block-file-types)).
+   Mac ignore-list keys (`EnableODIgnore` and similar) are documented only by an MDM vendor and the names disagree
+   between sources ◐. A folder-name exclusion (for example `node_modules`) was announced for Windows and Mac in 2026
+   (MC1430530) ◐; whether it has reached the Mac is unconfirmed.
+
+Temp files (`.tmp`) aren't synced and `.DS_Store` normally isn't ◐, but `.git`, logs, caches and `.json` output all
+are. Only moving them out stops the churn.
+
+### 9c. Helper model and session start cost (documented)
+
+From Claude Code's own docs ✔:
+
+- **Which model a helper gets, in order:** 1) the `model` passed when it is launched, 2) the agent file's `model`
+  line, 3) `CLAUDE_CODE_SUBAGENT_MODEL`, 4) the main session's model. Before v2.1.251 the environment variable came
+  first ([sub-agents](https://code.claude.com/docs/en/sub-agents)).
+- **`CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` is documented** and needs **Claude Code v2.1.257 or later**. With it, helpers,
+  teammates and workflow agents all run on the forced model. Two exceptions still run on the main model: **forks**,
+  and skills that run as a subagent with `model: inherit`. `/tasks` shows the model each helper runs on ✔
+  ([sub-agents](https://code.claude.com/docs/en/sub-agents), [env-vars](https://code.claude.com/docs/en/env-vars)).
+- **Explore:** uses the main session's model. Setting `CLAUDE_CODE_SUBAGENT_MODEL` alone doesn't change Explore or
+  Plan; FORCE does ✔. So an Opus desktop session launching Explore without FORCE in effect runs Explore on Opus.
+- **The desktop Code tab reads the same `~/.claude/settings.json`**, env block included ✔
+  ([desktop](https://code.claude.com/docs/en/desktop)). The two documented ways it can still miss:
+  1. **Version.** "The Code tab runs its own copy of Claude Code, which has its own version number", separate from the
+     terminal `claude` ✔. If the Code tab is older than v2.1.257, FORCE does nothing there. Check with `/status`
+     inside the Code tab.
+  2. **Launch environment.** When the desktop app starts a session, "Claude Code ignores an `env` value from any
+     settings file for a variable the launch environment already sets", and the debug log names each ignored
+     variable ✔ ([settings reference](https://code.claude.com/docs/en/settings-reference)). A value saved in the
+     desktop app's local environment editor beats `settings.json`.
+- **Session start cost.** No doc gives a typical starting size; the 86k figure isn't documented anywhere. What loads
+  at start ✔ ([context window](https://code.claude.com/docs/en/context-window),
+  [features overview](https://code.claude.com/docs/en/features-overview)):
+  - the system prompt and built-in tools
+  - every `CLAUDE.md` in full, including `@` imports (the docs suggest under 200 lines each) and auto memory (first
+    200 lines or 25 KB)
+  - skill descriptions, which get about 1% of the context window
+  - MCP tool names and server instructions; full schemas load only when used, because tool search is on by default
+  The Code tab adds servers from `claude_desktop_config.json` plus its built-in computer-use, browser and preview
+  servers ✔, so desktop starts heavier than the CLI. **`/context`** (also in the Code tab) shows the breakdown.
+  The documented cuts:
+  - turn off unused MCP servers in `/mcp`
+  - hide unused skills with `skillOverrides` or `disable-model-invocation: true`
+  - trim `CLAUDE.md` and move detail into path-scoped rules or skills
+  - `/clear` between tasks
+  ✔ ([costs](https://code.claude.com/docs/en/costs)). His `INSTRUCTIONS.md` is about 160 lines, and the cloud copy
+  adds a preface. Run `/context` once in the Code tab to see which part of the 86k is his.
+
+### 9d. Replacing the Mac's signed-in browser job with a cloud one
+
+**Short answer: it doesn't fit his rule.** A payer portal shows patient names, DOBs and addresses on screen. Any cloud
+browser receives them: in the page it renders, its screenshots and its recordings. HHS says a cloud provider that
+handles ePHI is a business associate even if it holds only encrypted data ◐
+([HHS cloud guidance](https://www.hhs.gov/hipaa/for-professionals/special-topics/cloud-computing)).
+
+| | Works | Breaks or risks |
+|---|---|---|
+| Playwright saved sign-in (`storageState`) in GitHub Actions | Reuses cookies and local storage ◐ | Doesn't save sessionStorage, so some portals won't restore ◐ ([Playwright issue](https://github.com/microsoft/playwright/issues/38682)). Sessions expire, so it needs a fresh sign-in. Anyone with write access to the repo can read its secrets ◐ ([GitHub hardening guide](https://docs.github.com/en/enterprise-cloud@latest/actions/security-guides/security-hardening-for-github-actions)), and log masking can be bypassed ◐. **Playwright traces and screenshots capture whole pages, patient details included** ◐ |
+| App-based codes (TOTP) generated in the job from a stored seed | Works for portals that offer authenticator-app MFA ◐ | The seed then sits in the cloud. SMS and push MFA can't be automated ○ |
+| Cloud browser services (Browserbase, Steel, Anchor, Browserless) | Keep sign-ins in saved profiles ◐ | Rendering patient details there breaks his rule. A BAA is offered only on enterprise tiers (Browserbase, Anchor) ◐; for Steel it's unclear; for Browserless none was found ◐ |
+| ChatGPT Work cloud browser | He types the password once; cookies are kept ◐ ([MacStories](https://macstories.net/stories/hands-on-with-chatgpt-works-new-cloud-browser-feature/)) | CAPTCHAs and sign-in checks sometimes block it ◐. HIPAA coverage only on OpenAI's healthcare/regulated plans ◐ |
+| Any of the above, from a datacenter IP | | Bot scoring (Cloudflare) and "new device or location" checks trigger extra MFA or lockouts ◐. Logins show up in payer audit logs from unfamiliar IPs ○. Availity's terms define screen scraping and bots as "Scraping Methods" (the restriction itself was cut off in the snippet) and forbid sharing a login ◐ ([Availity OAA](https://essentials.availity.com/availity/documents/Availity_OAA.pdf)) |
+
+What fits the rule, best first:
+
+1. **Keep it on the Mac, scheduled and light.** It keeps his Chrome profile, 1Password autofill and home IP, and
+   needs no new vendor. It's a few minutes of browser memory while it runs, not all day.
+2. **Trigger it from the cloud, run it on the Mac:** a GitHub self-hosted runner on the Mac connects outbound only ◐.
+   Caveats ◐: anyone with write access to that repo can run code on the Mac, and **job logs and artifacts upload to
+   GitHub**, so the job must print no patient details and upload no traces or screenshots. Use a dedicated private
+   repo, manual dispatch and an environment approval.
+3. **No browser at all:** clearinghouse APIs for eligibility (270/271) and claim status (276/277), such as Availity,
+   Optum and Stedi ◐. These requests carry the patient's name and DOB to the clearinghouse, which signs a BAA. That
+   still counts as "a cloud" under his rule, and the README records "no Stedi". So it's listed for completeness, as
+   his call.
+
+## 10. Not verified in this session
 
 Retry once these hosts can be reached: official GitHub Actions billing page (minutes, runner size, cron minimum),
 Codex limits and container size, Apple support (Messages, Storage), Google support (Drive for desktop, Chrome Memory
