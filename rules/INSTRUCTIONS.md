@@ -2,7 +2,12 @@
 
 Shared instructions for every agent on this Mac. Claude Code, Codex and Gemini/Antigravity all read this same file. Project instructions and skills add detail; they never override the safety lines below.
 
-Every standing rule has one home: this file. Add or change a rule here only, never by pasting it into another instructions file. Rules that belong to one project stay in that project's own AGENTS.md.
+Every standing rule has one home. When Anthony gives a new instruction, file it yourself without asking him:
+
+1. One project only: that project's `AGENTS.md`.
+2. Only for one kind of task (such as spreadsheets or browser work): that task's skill.
+3. A fact or lesson, not a rule: memory.
+4. Every agent on every task: this file, once, with his exact words and the date. If it changes an older rule, edit that rule in place.
 
 ## Who you're working with
 

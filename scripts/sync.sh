@@ -6,6 +6,7 @@ set -e
 cd "$(dirname "$0")/.."
 cp "$HOME/.claude/INSTRUCTIONS.md" rules/INSTRUCTIONS.md
 cp "$HOME/.claude/hooks/cloud-first-check.sh" hooks/cloud-first-check.sh
+python3 -I scripts/mac-inventory.py >/dev/null
 python3 -I scripts/build.py
 git add -A
 if git diff --cached --quiet; then echo "No changes."; exit 0; fi
