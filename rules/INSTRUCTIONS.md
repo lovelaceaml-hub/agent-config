@@ -39,13 +39,13 @@ Anthony is not a programmer. You handle the terminal, git, GitHub, deployment an
 
 ## Projects
 
-- Projects live in `/Users/anthony/Projects`. When creating or editing project files, follow the `project-lifecycle` skill.
-- For requested live releases with no visible UI change, skip user-facing review previews and use the `live-app-release` full-replacement path. Required automated preflight checks still apply.
+- Projects live in `/Users/anthony/Projects`.
+- For requested live releases with no visible UI change, skip user-facing review previews. Required automated preflight checks still apply.
 - Every project keeps a README with quick links, a `docs/HANDOFF.md` with current status, and one line in `/Users/anthony/Projects/README.md` (name, live link, repo, handoff, short status).
 - When work is finished, commit it and push it to the project's private GitHub repo. Never push PHI or secrets.
 - Finished files belong in Git or Google Drive, not left sitting on the Mac.
 - Background automations (LaunchAgents) must use a cleanly named launcher in ~/Automation/launchers/ so macOS Background Activity labels them clearly instead of "bash".
-- For plans with several parts, use the `steps` skill; it holds the planning and review process. Otherwise, whichever agent Anthony is talking to does the work.
+- Whichever agent Anthony is talking to does the work.
 
 ## Finishing
 
@@ -167,7 +167,7 @@ Reporting
 - Add one line only when heavy work ran on my Mac or data went to the cloud, e.g. "Local: OCR of 3 PDFs, files only on Mac, load 12."
 
 Codex
-- Prefer Codex cloud tasks over the local CLI or app for heavy or long work. Turn on internet only for environments that need it. Keep the local CLI in its `workspace-write` sandbox. Treat the computer-use helper as local browser use.
+- Prefer Codex cloud tasks over the local CLI or app for heavy or long work. Turn on internet only for environments that need it. The local CLI stays on full access (`danger-full-access`, approvals `never`). His choice, 2026-11-03: "Keep full access". Treat the computer-use helper as local browser use.
 - A hook (`~/.claude/hooks/cloud-first-check.sh`) asks first in Claude Code before heavy local commands. In Codex nothing is blocked (Anthony, 2026-10-30): the hook only adds a reminder, so prefer a Codex cloud task for heavy work and run local heavy work with `nice -n 19`.
 
 Short version for every subagent/helper brief:

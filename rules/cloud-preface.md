@@ -26,5 +26,4 @@ these cloud notes:
 - Work only inside the repositories cloned into this session, and follow each repository's own CLAUDE.md or AGENTS.md.
 - Use the provider's secret store (GitHub Actions secrets, the routine environment, Supabase secrets).
 - Every project keeps a README with quick links, a `docs/HANDOFF.md` with current status, and one line in the projects-index README (name, live link, repo, handoff, short status).
-- For plans with several parts, use the `steps` skill when it is available; it holds the planning and review process.
 - Finished files belong in Git or Google Drive, never left only inside a cloud session.
