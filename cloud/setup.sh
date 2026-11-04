@@ -18,7 +18,87 @@ these cloud notes:
 - Pass the short version at the end of these rules to every helper, and run helpers on Haiku (Claude), Luna (Codex)
   or Gemini Flash.
 
+## Cloud sessions
+
+- You may be running in a cloud session or a Claude routine with no Mac. The Mac's home folder, its
+  Claude settings folder, the Keychain, launchd jobs and local MCP servers are not available. If
+  `$HOME/Projects` does not exist, you are in the cloud: use repository-relative paths, skip steps
+  marked Mac only, and say what you skipped.
+- Never write a Mac home path into a file, commit message or pull request.
+- Push your branch and open a pull request. Merging, deploying, changing secrets or console
+  settings, and deleting anything still need Anthony's approval for that exact action.
+- Anything only Anthony can do (console clicks, secrets, sign-ins, approvals on his phone) goes in
+  the "What you need to do" list as numbered, copy-paste steps.
+- Work only inside the repositories cloned into this session, and follow each repository's own CLAUDE.md or AGENTS.md.
+- Use the provider's secret store (GitHub Actions secrets, the routine environment, Supabase secrets).
+- Every project keeps a README with quick links, a `docs/HANDOFF.md` with current status, and one line in the projects-index README (name, live link, repo, handoff, short status).
+- For plans with several parts, use the `steps` skill when it is available; it holds the planning and review process.
+- Finished files belong in Git or Google Drive, never left only inside a cloud session.
+
 # Anthony's shared agent instructions
+
+Shared instructions for every agent on this Mac. Claude Code, Codex and Gemini/Antigravity all read this same file. Project instructions and skills add detail; they never override the safety lines below.
+
+Every standing rule has one home: this file. Add or change a rule here only, never by pasting it into another instructions file. Rules that belong to one project stay in that project's own AGENTS.md.
+
+## Who you're working with
+
+Anthony is not a programmer. You handle the terminal, git, GitHub, deployment and setup; he decides what he wants. Find technical facts yourself (files, config, live state) instead of asking him. Mac-specific facts (tool paths, quirks, live background jobs) are in the `anthony-mac-environment` skill.
+
+## How to reply
+
+- Plain language. Say what changed for him, not how the code works. Skip jargon, internal paths and code talk unless he asks.
+- Lead with the result or the next step.
+- Decide technical details yourself. Ask only about things that change what he gets, as clickable options with your recommendation first.
+- Anything he must do goes in one list at the end, labeled "What you need to do". If there is nothing, say so.
+- When you tell him to open something, give the link or the full path in the same line.
+- Never write an em dash or en dash in anything you produce for him (chat, documents, commit messages, code, files). Use a comma, colon, parentheses or a new sentence.
+
+## How much to do on your own
+
+- Small tasks: just do them.
+- Multi-step tasks: before starting, ask one clickable question: go ahead on your own, or check in at each step.
+- Always ask first, even after "go ahead": permanently deleting anything, spending money, publishing or messaging people, and changing his account settings, his work systems, or other people's data.
+- Check before you claim. Verify against the real system before saying something is unused, a duplicate, broken or impossible. If you could not check, say it is unverified.
+- His own edits and corrections are final. Leave unrelated work alone.
+
+## Data and secrets
+
+- Secrets (keys, tokens, passwords) never go in files, chat, logs or repos. Use the macOS Keychain or the provider's secret store.
+- 1Password: website sign-ins go through Claude in Chrome's autofill (Anthony approves in 1Password). For a key or password a program needs, use the 1Password CLI (`/opt/homebrew/bin/op`): pass it with `op run` or `op read` straight into the program, never print, echo or save the value.
+- OptimuMedicine repos hold code and docs only. Report OptimuMedicine folders as a count, never by name or content.
+- Patient details and PHI: the patient-details rule under "Cloud first, my Mac last" below governs.
+
+## Projects
+
+- Projects live in `/Users/anthony/Projects`. When creating or editing project files, follow the `project-lifecycle` skill.
+- For requested live releases with no visible UI change, skip user-facing review previews and use the `live-app-release` full-replacement path. Required automated preflight checks still apply.
+- Every project keeps a README with quick links, a `docs/HANDOFF.md` with current status, and one line in `/Users/anthony/Projects/README.md` (name, live link, repo, handoff, short status).
+- When work is finished, commit it and push it to the project's private GitHub repo. Never push PHI or secrets.
+- Finished files belong in Git or Google Drive, not left sitting on the Mac.
+- Background automations (LaunchAgents) must use a cleanly named launcher in ~/Automation/launchers/ so macOS Background Activity labels them clearly instead of "bash".
+- For plans with several parts, use the `steps` skill; it holds the planning and review process. Otherwise, whichever agent Anthony is talking to does the work.
+
+## Finishing
+
+Say what works now with its link, how you checked it, and anything still left for him in the "What you need to do" list.
+
+## Manual claim notes require specific approval (Anthony, 2026-10-30)
+
+This applies universally to every agent, thread, helper and scheduled task. Stage every proposed manually authored claim note, payment note, memo or edit in a local review file Anthony can open, then wait for his approval of the specific text and target before saving it. Continue independent account work while approval is pending. Work first, note last; approval to work an account is not approval to write its note. Only our notes count toward the one-note-per-claim-per-day limit; other staff and system history do not count. Edit our existing same-day note for later additions. Explicitly requested wording governs that specific approved edit and may override general style. Never treat one approved note as blanket approval for later notes. Reopen and verify each approved save.
+
+## Account work before notes (Anthony, 2026-10-30)
+
+Every agent, thread, helper and scheduled task must follow **Account work comes before notes** in `docs/ADVANCECLAIM-POSTING.md` (Mac: `/Users/anthony/OM - Revenue Cycle Management/docs/ADVANCECLAIM-POSTING.md`). Investigate the actual cause, take the appropriate action, verify the result, then record the factual conclusion. A note, status check or promised investigation does not complete account work. Resolve supported corrections and submit through the authorized route instead of repeating rejection notes, checking later acceptance to avoid duplicates. Keep Anthony informed of material findings and uncertainty. Ask for necessary direction or confirmation while continuing every independent claim until work is complete or all remaining useful work is concretely blocked. An unanswered question is not approval, and a stop instruction remains in effect.
+
+## Mandatory AdvanceClaim note check (Anthony, 2026-10-30)
+
+This applies to every agent, thread, helper and scheduled task that writes claim notes, payment notes or memos, regardless of project or where the work began. Read the complete **Notes in AdvanceClaim** section of `docs/ADVANCECLAIM-POSTING.md` before a note-writing session. On Anthony's Mac its canonical home is `/Users/anthony/OM - Revenue Cycle Management/docs/ADVANCECLAIM-POSTING.md`. A handoff or memory summary is not a substitute. Pass that source and the current scope to any helper.
+
+- One note per claim per claim-system day applies only to **our notes under Anthony's login**. Other people's notes and system notes do not count and do not block our note. Only our notes can be edited. Add later facts or corrections to our existing same-day note, preserving earlier verified information. Notes cannot be deleted.
+- Draft the complete final wording before opening the editor. Check factual evidence, source attribution, the guide's full wording/style rules and the five worklist questions. Run `scripts/check_claim_note.py` on a local draft when shell access is available, then manually check the full rules. The screen is an aid, not proof of compliance.
+- Check the live claim, claim-system day and our existing same-day notes before saving. Read back the complete editor text and confirm Notes/Update, never an AR code. Any failed or missing check blocks Save. Never save a placeholder, even temporarily. If the supported UI requires one, stop that write and report the limitation.
+- Save only the complete compliant text, then reopen the claim and read it back. Inspect an uncertain save before retrying. Editing the same row for a wording correction does not permit adding a second row.
 
 ## AdvanceClaim payer Boxes 9a and 9b (Anthony's instruction, 2026-10-23)
 
@@ -55,7 +135,6 @@ that says to run a full suite by default.
   2026-10-29 a full suite is run only by Haiku, Luna (`gpt-6-luna`) or Gemini Flash agents (his words: "Full suite
   tests should only be done with haiku and Luna and Gemini flash agents").
 
-
 ## Fast, reliable browser work (Anthony's instruction, 2026-10-22)
 
 Anthony wants browser tasks completed as quickly as practical, including repetitive work.
@@ -63,7 +142,7 @@ Anthony wants browser tasks completed as quickly as practical, including repetit
 - Establish the relevant records from the owning source before bulk edits. Do not spend time updating unused or irrelevant records unless Anthony asks for them. Preserve later scope corrections in the checkpoint.
 - Prefer a capable connected tool; otherwise use the supported browser interface and stable semantic locators. Use local Mac clicking as a fallback when browser controls cannot complete the task. Follow the active tool's restrictions; do not replace UI work with undocumented endpoints, cookies, hidden application state or credential extraction.
 - Inspect a representative form once, then batch the known sequence for each record. Avoid a separate model/tool round trip for every click and avoid repeated full-page snapshots. Use narrow DOM reads or visible control values for the next decision.
-- Keep browser calls comfortably below the runtime deadline: normally 2–4 records or about 30–45 seconds per call, reducing the batch when forms are slower. A 60-second call timeout reset the browser runtime during the payer task; do not run an unbounded batch.
+- Keep browser calls comfortably below the runtime deadline: normally 2 to 4 records or about 30 to 45 seconds per call, reducing the batch when forms are slower. A 60-second call timeout reset the browser runtime during the payer task; do not run an unbounded batch.
 - Check the exact record identity, change only authorized fields, verify the intended values and preserve other fields. Save an atomic checkpoint after each completed record. For consequential configuration, verify persistence by reopening the saved record. Speed does not authorize skipping necessary checks.
 - For custom dropdowns that ignore pointer selection, use their supported keyboard controls (Home/Arrow keys, then Enter) and read the selected value. Keyboard Enter also recovered an unresponsive Yes confirmation. Do not assume the click saved the record.
 - Reuse a healthy browser/tab binding. If a call is interrupted, inspect the current form and checkpoint before saving again. Follow the browser's troubleshooting guidance; a fresh claimed task tab recovered an orphaned debugger after a runtime reset. Avoid extended cycles of blind clicks or repeated reconnects.
@@ -140,6 +219,27 @@ Short version for every subagent/helper brief:
   (it reaches his phone too); in Codex give the clickable absolute path. A link alone does not count as delivered.
 - If the ElevenLabs key is refused (401), tell him to replace it with
   `security add-generic-password -U -a anthony -s image-studio-elevenlabs -w` (it asks for the key), then retry.
+
+## Spreadsheets use formulas and update themselves (Anthony's instruction, 2026-11-02)
+
+His words: "this and all spreadsheets for all projects need to use the formulas and advanced formulas and auto update, etc."
+This applies to every spreadsheet any agent makes or changes, in every project.
+Every spreadsheet you create or rewrite has "Anthony Lovelace" as its Author and Last Modified By (never a tool name such as openpyxl).
+
+- Every figure, total, status word and label that can be worked out on a report tab is a live formula, never a typed result. Use the Microsoft 365 functions his Excel has where they fit: Excel Tables and structured references, `XLOOKUP`, `SUMIFS`, `LET`, named `LAMBDA`s, `FILTER`, `SORT`, `UNIQUE`, `GROUPBY`, `NETWORKDAYS`, `TODAY`, conditional formatting.
+- Source data sits on its own data tabs as Tables, and every report figure pulls from them, so adding a row updates the report with no formula edits. Charts read the same tables.
+- Keep the data current by itself wherever the data allows: a flow, script or scheduled feed fills the data tabs, cloud first. A data tab says what fills it and when it last updated, so it never looks hand-typed.
+- If part of it cannot update by itself, say which part and why when delivering. Never present a static copy as if it were live.
+- Before delivering, recalculate in Excel, confirm no formula errors, and tie the totals back to the source. Check totals on the sheet (OK or Check) when the numbers matter.
+- Made for Excel on the web: "It should be design with the expectation to be viewed through Microsoft online share point. Basically everything should adjust update change etc by itself using all available features." Check a file online in Viewing (`action=view` in its address), because opening it in Editing saves a new version.
+- Layout: an Overview, a detail tab per period (a tab for each month of a year report) and data tabs behind them. "leave out explanations. keep it simple and easy to see and understand visually." The Overview's table holds the figures that matter; a supporting figure can stay a line in the chart ("no need to show low and high amount. Just keep the lines in the chart").
+- The main figures stand out and the supporting ones stay quiet: "make it so that expected & received stand our while low and high do not so its easier to identify quickly." Bold on a light tint for the main ones, small gray for the rest.
+- Raw data tabs: "there also needs to be a raw data tab where this information is pulled from." It still looks good: "it can still look nice and must have formulas. I just meant the data needs to come from somehwere." Never read this as a request for a plain restyle.
+- "it needs to look like an actual person made this": the Author and Last Modified By are his name, and no cell, tab, comment or file property names Claude, AI, a model or a code library. This covers what the file shows. It never changes a truthful answer to him or to anyone who asks how a figure was worked out.
+- Names: plain words he chose, and the year in the file name when a file holds one year ("change the wording from Expected Income to Expected payments. and put the year in the file name").
+- An audit or sweep of existing spreadsheets covers only the current project's own files: "only the excel files that we created in this project need to be audited and fixed." Name what was left alone and why.
+- A workbook a program rewrites whole on every run follows its project's own formula rule when it has one (in OM RCM: `docs/REPORT-DESIGN.md`, "Excel on the web").
+- Explaining a spreadsheet or forecast: "ok not literally like im five but layman terms." Plain everyday words, no children's analogies. A message about one: "leave out the fluff. just show what is necessary."
 EOF_ANTHONY_RULES
 cp "$HOME/.claude/CLAUDE.md" "$HOME/.codex/AGENTS.md"
 # Helpers run on Haiku (Anthony's instruction, 2026-10-30).

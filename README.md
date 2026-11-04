@@ -9,6 +9,12 @@ environment's setup script, it installs the rules for Claude Code and Codex and 
 | Path | What it is |
 |---|---|
 | `rules/INSTRUCTIONS.md` | Copy of `~/.claude/INSTRUCTIONS.md` (the Mac file is the source of truth) |
+| `rules/thin/` | Short pointer files that replace the old duplicate rule files on the Mac |
+| `rules/not-carried.md` | Every old sentence left out on purpose, with the reason |
+| `rules/snapshots/2026-11-03/` | The live rule files as they were before the one-copy change |
+| `scripts/check-rules.py` | Proves no rule or quoted word was lost against the snapshots; fails on repeats |
+| `scripts/apply-one-copy.sh` | Puts the one-copy rules live on the Mac (shows the plan by default; `--apply`, `--undo`) |
+| `docs/TOKEN-COUNT-2026-11-03.md` | Before and after token counts |
 | `rules/cloud-preface.md` | Cloud-only notes put in front of the rules |
 | `cloud/setup.sh` | Generated setup script for cloud environments; do not edit by hand |
 | `hooks/cloud-first-check.sh` | Copy of the Mac's cloud-first hook (Claude Code asks, Codex blocks) |
