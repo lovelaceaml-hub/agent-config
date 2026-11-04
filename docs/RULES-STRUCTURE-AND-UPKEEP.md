@@ -57,7 +57,7 @@ and 9b, and claim notes.
 |---|---:|---|
 | Before | 1.3k tokens, in two files, so 2.6k per Claude session | |
 | One copy (this PR) | 1.3k | |
-| With a pointer (later step) | 123 | `rules/proposed/spreadsheet-rules/SKILL.md`, with every word and quote kept, read when a spreadsheet is involved |
+| With a pointer (PR 3) | 123 | `rules/on-demand/spreadsheet-rules/SKILL.md`, with every word and quote kept, read when a spreadsheet is involved |
 
 Before, every session carries all of this:
 
@@ -142,5 +142,5 @@ when the RCM sessions are finished to keep it simple.
 | 3 | `bash ~/Projects/agent-config/scripts/apply-one-copy.sh --apply`, straight after step 2. Stops by itself if a live rules file changed since the snapshot | `--undo` on the same script |
 | 4 | Paste `cloud/setup.sh` into each cloud environment | Paste the earlier version from git history |
 | 5 | Create the cloud scheduled task above | Delete the task |
-| 6 | Spreadsheets to a pointer, then the others, one PR each, with the budget lowered each time | Revert, then apply again |
+| 6 | On-demand rules: spreadsheets, browser work, downloads and Codex move to files read when needed (PR 3, on top of this PR). Goes live with step 3 if merged first, otherwise run step 3 again | Revert, then apply again |
 | 7 | Repos: link `CLAUDE.md` to `AGENTS.md` and remove the full-suite copy, one repo PR at a time, only after step 4 is confirmed | Revert that repo's PR |

@@ -18,7 +18,7 @@ environment's setup script, it installs the rules for Claude Code and Codex and 
 | `docs/RULES-STRUCTURE-AND-UPKEEP.md` | How each tool loads files, the layout, the upkeep routine and the rollout |
 | `scripts/rules-tidy.py` | Read-only check for repeats, contradictions, stale facts and length (`config/rules-tidy.json`) |
 | `scripts/mac-inventory.py` | Mac only: records whether paths and skills named in the rules still exist |
-| `rules/proposed/` | A later step, not live: the Spreadsheets rule as a pointer plus an on-demand file |
+| `rules/on-demand/` | Rules read only when the task needs them: spreadsheets, browser work, downloads and Codex |
 | `rules/cloud-preface.md` | Cloud-only notes put in front of the rules |
 | `cloud/setup.sh` | Generated setup script for cloud environments; do not edit by hand |
 | `hooks/cloud-first-check.sh` | Copy of the Mac's cloud-first hook (Claude Code asks; Codex only gets a reminder) |

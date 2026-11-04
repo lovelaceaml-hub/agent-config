@@ -1,8 +1,8 @@
 {
   "always_loaded": ["rules/INSTRUCTIONS.md", "rules/thin/projects-AGENTS.md"],
-  "budget_tokens": 9800,
+  "budget_tokens": 7000,
   "block_limit_tokens": 1500,
-  "block_limits": {"Cloud first, my Mac last": 3600},
+  "block_limits": {"Cloud first, my Mac last": 2800},
   "thin_limit_tokens": 120,
   "project_file_limit_tokens": 3000,
   "chars_per_token": 2.8,

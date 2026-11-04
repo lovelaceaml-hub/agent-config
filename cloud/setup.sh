@@ -141,18 +141,7 @@ that says to run a full suite by default.
 
 ## Fast, reliable browser work (Anthony's instruction, 2026-10-22)
 
-Anthony wants browser tasks completed as quickly as practical, including repetitive work.
-
-- Establish the relevant records from the owning source before bulk edits. Do not spend time updating unused or irrelevant records unless Anthony asks for them. Preserve later scope corrections in the checkpoint.
-- Prefer a capable connected tool; otherwise use the supported browser interface and stable semantic locators. Use local Mac clicking as a fallback when browser controls cannot complete the task. Follow the active tool's restrictions; do not replace UI work with undocumented endpoints, cookies, hidden application state or credential extraction.
-- Inspect a representative form once, then batch the known sequence for each record. Avoid a separate model/tool round trip for every click and avoid repeated full-page snapshots. Use narrow DOM reads or visible control values for the next decision.
-- Keep browser calls comfortably below the runtime deadline: normally 2 to 4 records or about 30 to 45 seconds per call, reducing the batch when forms are slower. A 60-second call timeout reset the browser runtime during the payer task; do not run an unbounded batch.
-- Check the exact record identity, change only authorized fields, verify the intended values and preserve other fields. Save an atomic checkpoint after each completed record. For consequential configuration, verify persistence by reopening the saved record. Speed does not authorize skipping necessary checks.
-- For custom dropdowns that ignore pointer selection, use their supported keyboard controls (Home/Arrow keys, then Enter) and read the selected value. Keyboard Enter also recovered an unresponsive Yes confirmation. Do not assume the click saved the record.
-- Reuse a healthy browser/tab binding. If a call is interrupted, inspect the current form and checkpoint before saving again. Follow the browser's troubleshooting guidance; a fresh claimed task tab recovered an orphaned debugger after a runtime reset. Avoid extended cycles of blind clicks or repeated reconnects.
-- Keep progress updates brief and quantitative. Do not ask again for permissions already granted for the same action and scope. Do not disable extensions or restart a shared browser without applicable authorization.
-
-- After an approved browser restart, restore prior windows through the browser's normal Recently Closed/Restore Window controls and verify the live windows. A copied session backup or successful restart command alone is not proof that tabs were restored.
+Before using any browser (the browser pane, Chrome control, computer use), read `~/.claude/skills/browser-rules/SKILL.md` and follow all of it.
 
 ## Cloud first, my Mac last (Anthony's instruction, 2026-10-29)
 
@@ -170,11 +159,7 @@ Data
 - Exception: OCR goes to the cloud when a free cloud option can do it, whatever the data, including patient documents (Anthony's decisions, 2026-10-29 and 2026-10-30). Free means already covered: Google Drive's built-in OCR, or Claude or Codex reading the file in a plan-covered session. No paid OCR services (Document AI, Textract, Azure, Mistral). Run it locally only when no free cloud OCR can do the job.
 - Everything else may go to the cloud, including claim numbers, member/policy IDs, payer and billing details, and secrets a job needs. Pass secrets through the provider's environment or secret settings, never in prompts, logs or commits.
 
-Browsers (the browser pane, Chrome control and computer use run on my Mac)
-- Use them for anything that needs my sign-in, for testing my own apps and for pages the cloud can't reach. Read public pages in the cloud.
-- Group tabs by task: at most 3 tabs per group, and open each group in its own new Chrome window under the right profile. Profiles: OptimuMedicine (anthony.lovelace@optimumedicine.com) for work (claims, payer portals, OM); Profile 5 (lovelace.aml@gmail.com) is the default for everything else. Don't use the other profiles. In Claude in Chrome (checked 2026-10-30) "Browser 1" is OptimuMedicine and "Browser 2" is lovelace.aml: pick with `select_browser` before opening tabs; if the names change, open myaccount.google.com in a new tab to see which account it is, then close it. A session's first tab group opens in its own new window.
-- Mute media, close each group's window when its task is done, and prefer text reads over screenshots.
-- Sign-ins: credentials never go in files, prompts, logs or chat. Work credentials (OptimuMedicine) live in 1Password; personal ones in Apple Passwords. Use the profile's saved session first. Sign-in automations I approve (the OM RCM extension, My Memo Helper) may fill passwords and sign-in codes straight from 1Password, the Keychain or GitHub secrets. In a chat, use Claude in Chrome's 1Password autofill and its verification-code step. A personal secret a shell needs (such as an API key) keeps a copy in the login keychain, read with `security find-generic-password`.
+Browsers: read `~/.claude/skills/browser-rules/SKILL.md` first (profiles, tab groups, sign-ins).
 
 Unavoidable local work
 - Run with `nice -n 19`; long jobs also with `taskpolicy -b`.
@@ -187,9 +172,7 @@ Parallel agents (Claude Code and Codex alike)
 - Cloud agents: no cap.
 - Agents using local shell, browsers or file scans: up to 7 at once without asking; more needs my approval. Start no new heavy local agents while load is above 20.
 
-Downloads
-- Cloud agents may fetch pages, PDFs, captions and audio/video inside their sandbox without asking; only text results come back to my Mac. Downloads onto my Mac still need my OK.
-- Exception: a file Anthony asks for (an MP3, video, image or document) is always given to him as the actual file in the chat (an attachment he can download), never only a cloud link; asking for it is his OK to fetch it. This applies to ChatGPT Work and Codex on the Mac, Claude, and cloud agents. Don't leave a copy on the Mac unless he asks: fetch it to a temporary folder, attach it, then delete the temporary copy.
+Downloads: before downloading anything, or handing Anthony a file he asked for, read `~/.claude/skills/downloads-and-codex-rules/SKILL.md`.
 
 Cost
 - Plan-covered work (cloud sessions, remote agents, Codex cloud) needs no OK; warn me when a plan nears its limit.
@@ -202,9 +185,7 @@ Conflicts
 Reporting
 - Add one line only when heavy work ran on my Mac or data went to the cloud, e.g. "Local: OCR of 3 PDFs, files only on Mac, load 12."
 
-Codex
-- Prefer Codex cloud tasks over the local CLI or app for heavy or long work. Turn on internet only for environments that need it. The local CLI stays on full access (`danger-full-access`, approvals `never`). His choice, 2026-11-03: "Keep full access". Treat the computer-use helper as local browser use.
-- A hook (`~/.claude/hooks/cloud-first-check.sh`) asks first in Claude Code before heavy local commands. In Codex nothing is blocked (Anthony, 2026-10-30): the hook only adds a reminder, so prefer a Codex cloud task for heavy work and run local heavy work with `nice -n 19`.
+Codex: before starting or configuring Codex work, read `~/.claude/skills/downloads-and-codex-rules/SKILL.md`.
 
 Short version for every subagent/helper brief:
 > Cloud first, Anthony's Mac last, for scheduled and background jobs too (cloud scheduled tasks, Codex cloud, GitHub Actions before any Mac job): run in provider cloud (cloud sessions, remote agents, server-side web search/fetch, Codex cloud), then his cloud services, then his Mac throttled (`nice -n 19`), else ask.
@@ -223,6 +204,65 @@ Short version for every subagent/helper brief:
   (it reaches his phone too); in Codex give the clickable absolute path. A link alone does not count as delivered.
 - If the ElevenLabs key is refused (401), tell him to replace it with
   `security add-generic-password -U -a anthony -s image-studio-elevenlabs -w` (it asks for the key), then retry.
+
+## Spreadsheets (Anthony's instruction, 2026-11-02)
+
+Before making or changing any spreadsheet, read `~/.claude/skills/spreadsheet-rules/SKILL.md` and follow all of it. His words: "this and all spreadsheets for all projects need to use the formulas and advanced formulas and auto update, etc."
+EOF_ANTHONY_RULES
+cp "$HOME/.claude/CLAUDE.md" "$HOME/.codex/AGENTS.md"
+mkdir -p "$HOME/.claude/skills/browser-rules"
+cat > "$HOME/.claude/skills/browser-rules/SKILL.md" <<'EOF_ANTHONY_RULES'
+---
+name: browser-rules
+description: Anthony's rules for any browser work (browser pane, Claude in Chrome, computer use): profiles, tab groups, sign-ins, speed. Read before the first browser step.
+---
+
+## Fast, reliable browser work (Anthony's instruction, 2026-10-22)
+
+Anthony wants browser tasks completed as quickly as practical, including repetitive work.
+
+- Establish the relevant records from the owning source before bulk edits. Do not spend time updating unused or irrelevant records unless Anthony asks for them. Preserve later scope corrections in the checkpoint.
+- Prefer a capable connected tool; otherwise use the supported browser interface and stable semantic locators. Use local Mac clicking as a fallback when browser controls cannot complete the task. Follow the active tool's restrictions; do not replace UI work with undocumented endpoints, cookies, hidden application state or credential extraction.
+- Inspect a representative form once, then batch the known sequence for each record. Avoid a separate model/tool round trip for every click and avoid repeated full-page snapshots. Use narrow DOM reads or visible control values for the next decision.
+- Keep browser calls comfortably below the runtime deadline: normally 2 to 4 records or about 30 to 45 seconds per call, reducing the batch when forms are slower. A 60-second call timeout reset the browser runtime during the payer task; do not run an unbounded batch.
+- Check the exact record identity, change only authorized fields, verify the intended values and preserve other fields. Save an atomic checkpoint after each completed record. For consequential configuration, verify persistence by reopening the saved record. Speed does not authorize skipping necessary checks.
+- For custom dropdowns that ignore pointer selection, use their supported keyboard controls (Home/Arrow keys, then Enter) and read the selected value. Keyboard Enter also recovered an unresponsive Yes confirmation. Do not assume the click saved the record.
+- Reuse a healthy browser/tab binding. If a call is interrupted, inspect the current form and checkpoint before saving again. Follow the browser's troubleshooting guidance; a fresh claimed task tab recovered an orphaned debugger after a runtime reset. Avoid extended cycles of blind clicks or repeated reconnects.
+- Keep progress updates brief and quantitative. Do not ask again for permissions already granted for the same action and scope. Do not disable extensions or restart a shared browser without applicable authorization.
+
+- After an approved browser restart, restore prior windows through the browser's normal Recently Closed/Restore Window controls and verify the live windows. A copied session backup or successful restart command alone is not proof that tabs were restored.
+
+## Browsers, from Cloud first (Anthony's instruction, 2026-10-29)
+
+Browsers (the browser pane, Chrome control and computer use run on my Mac)
+- Use them for anything that needs my sign-in, for testing my own apps and for pages the cloud can't reach. Read public pages in the cloud.
+- Group tabs by task: at most 3 tabs per group, and open each group in its own new Chrome window under the right profile. Profiles: OptimuMedicine (anthony.lovelace@optimumedicine.com) for work (claims, payer portals, OM); Profile 5 (lovelace.aml@gmail.com) is the default for everything else. Don't use the other profiles. In Claude in Chrome (checked 2026-10-30) "Browser 1" is OptimuMedicine and "Browser 2" is lovelace.aml: pick with `select_browser` before opening tabs; if the names change, open myaccount.google.com in a new tab to see which account it is, then close it. A session's first tab group opens in its own new window.
+- Mute media, close each group's window when its task is done, and prefer text reads over screenshots.
+- Sign-ins: credentials never go in files, prompts, logs or chat. Work credentials (OptimuMedicine) live in 1Password; personal ones in Apple Passwords. Use the profile's saved session first. Sign-in automations I approve (the OM RCM extension, My Memo Helper) may fill passwords and sign-in codes straight from 1Password, the Keychain or GitHub secrets. In a chat, use Claude in Chrome's 1Password autofill and its verification-code step. A personal secret a shell needs (such as an API key) keeps a copy in the login keychain, read with `security find-generic-password`.
+EOF_ANTHONY_RULES
+mkdir -p "$HOME/.claude/skills/downloads-and-codex-rules"
+cat > "$HOME/.claude/skills/downloads-and-codex-rules/SKILL.md" <<'EOF_ANTHONY_RULES'
+---
+name: downloads-and-codex-rules
+description: Anthony's rules for downloads, for handing him files he asked for, and for starting or configuring Codex work. Read before any of those.
+---
+
+## Downloads, from Cloud first (Anthony's instruction, 2026-10-29)
+
+- Cloud agents may fetch pages, PDFs, captions and audio/video inside their sandbox without asking; only text results come back to my Mac. Downloads onto my Mac still need my OK.
+- Exception: a file Anthony asks for (an MP3, video, image or document) is always given to him as the actual file in the chat (an attachment he can download), never only a cloud link; asking for it is his OK to fetch it. This applies to ChatGPT Work and Codex on the Mac, Claude, and cloud agents. Don't leave a copy on the Mac unless he asks: fetch it to a temporary folder, attach it, then delete the temporary copy.
+
+## Codex, from Cloud first (Anthony's instruction, 2026-10-29)
+
+- Prefer Codex cloud tasks over the local CLI or app for heavy or long work. Turn on internet only for environments that need it. The local CLI stays on full access (`danger-full-access`, approvals `never`). His choice, 2026-11-03: "Keep full access". Treat the computer-use helper as local browser use.
+- A hook (`~/.claude/hooks/cloud-first-check.sh`) asks first in Claude Code before heavy local commands. In Codex nothing is blocked (Anthony, 2026-10-30): the hook only adds a reminder, so prefer a Codex cloud task for heavy work and run local heavy work with `nice -n 19`.
+EOF_ANTHONY_RULES
+mkdir -p "$HOME/.claude/skills/spreadsheet-rules"
+cat > "$HOME/.claude/skills/spreadsheet-rules/SKILL.md" <<'EOF_ANTHONY_RULES'
+---
+name: spreadsheet-rules
+description: Anthony's rules for every spreadsheet any agent makes or changes. Read before creating or editing any Excel file.
+---
 
 ## Spreadsheets use formulas and update themselves (Anthony's instruction, 2026-11-02)
 
@@ -245,7 +285,6 @@ Every spreadsheet you create or rewrite has "Anthony Lovelace" as its Author and
 - A workbook a program rewrites whole on every run follows its project's own formula rule when it has one (in OM RCM: `docs/REPORT-DESIGN.md`, "Excel on the web").
 - Explaining a spreadsheet or forecast: "ok not literally like im five but layman terms." Plain everyday words, no children's analogies. A message about one: "leave out the fluff. just show what is necessary."
 EOF_ANTHONY_RULES
-cp "$HOME/.claude/CLAUDE.md" "$HOME/.codex/AGENTS.md"
 # Helpers run on Haiku (Anthony's instruction, 2026-10-30).
 settings="$HOME/.claude/settings.json"
 [ -s "$settings" ] || echo '{}' > "$settings"

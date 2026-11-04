@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Prove the one-copy rules file lost nothing.
 
-Every sentence and every quoted phrase in the 2026-11-03 snapshots must appear in rules/INSTRUCTIONS.md or
-rules/cloud-preface.md, or be listed with its reason in rules/not-carried.md. Also fails on a rule heading repeated
+Every sentence and every quoted phrase in the 2026-11-03 snapshots must appear in rules/INSTRUCTIONS.md,
+rules/cloud-preface.md or a file in rules/on-demand, or be listed with its reason in rules/not-carried.md. Also fails on a rule heading repeated
 inside the rules file or in a thin pointer file, and on em or en dashes. Standard library only.
 """
 import re
@@ -28,7 +28,8 @@ def sentences(text):
     return out
 
 
-canon = norm((ROOT / "rules" / "INSTRUCTIONS.md").read_text() + " " + (ROOT / "rules" / "cloud-preface.md").read_text())
+ON_DEMAND = sorted((ROOT / "rules" / "on-demand").glob("*/SKILL.md"))
+canon = norm(" ".join(f.read_text() for f in [ROOT / "rules" / "INSTRUCTIONS.md", ROOT / "rules" / "cloud-preface.md", *ON_DEMAND]))
 canon = canon.replace("- ", " ")
 canon = norm(canon)
 carried_out = {}
@@ -66,7 +67,7 @@ for f in (ROOT / "rules" / "thin").glob("*.md"):
     if re.search(r"(?m)^## ", f.read_text()):
         problems += 1
         print("THIN FILE HOLDS A RULE", f.name)
-for f in [ROOT / "rules" / "INSTRUCTIONS.md", ROOT / "rules" / "cloud-preface.md", *(ROOT / "rules" / "thin").glob("*.md")]:
+for f in [ROOT / "rules" / "INSTRUCTIONS.md", ROOT / "rules" / "cloud-preface.md", *ON_DEMAND, *(ROOT / "rules" / "thin").glob("*.md")]:
     if re.search("[\u2013\u2014]", f.read_text()):
         problems += 1
         print("DASH", f.name)
