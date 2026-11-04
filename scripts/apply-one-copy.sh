@@ -49,7 +49,7 @@ cat <<PLAN
 ~/.claude/AGENTS.md                           becomes a pointer
 ~/AGENTS.md                                   becomes a pointer
 ~/Projects/AGENTS.md                          becomes a pointer
-~/Projects/.claude/rules/anthony-policy.md    removed from the Mac folder (kept in the backup; 7 project repos keep their copy)
+~/Projects/.claude/rules/anthony-policy.md    removed from the Mac folder (kept in the backup; 9 project repos keep their copy)
 Backup: $BACKUP
 Codex and Gemini already link to INSTRUCTIONS.md, so they pick this up with no change.
 PLAN
