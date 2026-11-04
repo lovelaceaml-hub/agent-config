@@ -1,5 +1,5 @@
 # Checks the rules for repeats, likely contradictions, stale facts, length and the token budget.
-# Manual dispatch only. No schedule until Anthony approves one; see docs/RULES-UPKEEP.md.
+# Manual dispatch only. No schedule until Anthony approves one; see docs/RULES-STRUCTURE-AND-UPKEEP.md.
 name: Rules tidy
 on:
   workflow_dispatch:
