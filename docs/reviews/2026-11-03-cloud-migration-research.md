@@ -53,19 +53,19 @@ yellow or red, macOS swaps and everything slows.
 
 | # | Action | RAM saved | Disk saved | His time | Cost |
 |---|---|---|---|---|---|
-| 0 | **Claude sessions** (section 9a): turn off unused MCP servers, run fewer local sessions at once, send long work to cloud sessions, restart long sessions, close idle Code-tab sessions | MCP copies measured at about 1 GB per session in one report ◐; Claude Code, the Claude app and Chrome each use 1.3–1.7 GB on his Mac | — | 10 min | $0 |
-| 1 | **Chrome:** Settings > Performance > Memory Saver = Maximum; Energy Saver on; keep only the two profiles the rules use (OptimuMedicine, Profile 5) open; remove unused extensions | Memory Saver: Google claimed up to 40% at launch, a later test measured about 38% on Maximum ◐; each closed profile window 200–500 MB ○ | small | 5 min | $0 |
+| 0 | **Claude sessions** (section 9a): turn off unused MCP servers, run fewer local sessions at once, send long work to cloud sessions, restart long sessions, close idle Code-tab sessions | MCP copies measured at about 1 GB per session in one report ◐; Claude Code, the Claude app and Chrome each use 1.3–1.7 GB on his Mac (measured by the coordinating review session, not re-measured here) | — | 10 min | $0 |
+| 1 | **Chrome:** Settings > Performance > Memory Saver = Maximum; Energy Saver on; keep only the two profiles the rules use (OptimuMedicine, Profile 5) open; remove unused extensions | Memory Saver: Google claimed up to 40% at launch ◐; an extension vendor's test found a discarded tab frees about 90–95% of its memory ◐; each closed profile window 200–500 MB ○ | small | 5 min | $0 |
 | 2 | **Quit idle Electron apps and stop launch-at-login:** Zoom, Signal, ChatGPT desktop (keep the Codex app or CLI, not both) | 300–800 MB each while open ○ | — | 5 min | $0 |
-| 3 | **Audit the 41 LaunchAgents** (commands in section 7). Turn off vendor helpers he doesn't need in System Settings > General > Login Items & Extensions > Allow in the Background; move his own script jobs per section 2 | Measured on his Mac 2026-11-04: all background jobs together use about 610 MB, so the RAM win is small; the gain is fewer CPU spikes and OneDrive churn (section 9b) | logs and caches | 30–60 min with an agent preparing the list | $0 (Actions free minutes; Claude plan) |
+| 3 | **Audit the 41 LaunchAgents** (commands in section 7). Turn off vendor helpers he doesn't need in System Settings > General > Login Items & Extensions > Allow in the Background; move his own script jobs per section 2 | Measured on his Mac 2026-11-04 by the coordinating review session: all background jobs together use about 610 MB, so the RAM win is small; the gain is fewer CPU spikes and OneDrive churn (section 9b) | logs and caches | 30–60 min with an agent preparing the list | $0 (Actions free minutes; Claude plan) |
 | 4 | **Remove redundant AI tools:** Gemini CLI, Jules, Copilot CLI (section 5) | Only while they run; mainly fewer updaters ○ | 0.2–1 GB each ○ | 10 min | $0 |
-| 5 | **OneDrive:** right-click big folders > Free up space; keep Files On-Demand on ✔ | Little | Full size of those folders | 5 min | $0 |
+| 5 | **OneDrive:** right-click big folders > Free up space; keep Files On-Demand on ◐ | Little | Full size of those folders | 5 min | $0 |
 | 6 | **Google Drive for desktop:** Settings > Preferences > Google Drive > Stream files (not Mirror) ◐ | Little | Full size of mirrored files | 5 min | $0 |
-| 7 | **Claude Code data:** set `cleanupPeriodDays` to 14 in `~/.claude/settings.json` (default 30) ✔. The safe-to-delete folders are listed on the docs page ✔ (`debug/`, `paste-cache/`, `image-cache/`, `shell-snapshots/`, `logs/` and others). Never delete `~/.claude.json`, `settings.json`, `plugins/` or `.credentials.json` ✔ | — | 0.5–5 GB ○ | 5 min | $0 |
+| 7 | **Claude Code data:** set `cleanupPeriodDays` to 14 in `~/.claude/settings.json` (default 30) ✔. The safe-to-delete folders are listed on the docs page ✔ (`debug/`, `paste-cache/`, `image-cache/`, `shell-snapshots/`, `logs/` and others). Never delete `~/.claude.json`, `settings.json`, `plugins/`, `.credentials.json`, `agent-memory/`, `jobs/` or `daemon/` ✔. Desktop transcripts age out by `desktopSessionCleanupPeriodDays`, not `cleanupPeriodDays` ✔ | — | 0.5–5 GB ○ | 5 min | $0 |
 | 8 | **Codex data:** old months under `~/.codex/sessions/YYYY/MM/` ◐ (move to Drive, don't just delete) | — | 0.2–3 GB ○ | 5 min | $0 |
 | 9 | **Messages:** turn on Messages in iCloud and Optimize Mac Storage so old attachments stay in iCloud ◐. "Keep messages: 1 year" deletes older messages everywhere, so that one is his call | — | 1–10 GB for media-heavy chats ○ | 5 min | iCloud storage he already pays for |
 
-Repo note: README step 3 only says "Pause syncing while working" for OneDrive. Items 1, 2, 5 and 6 belong in that
-step.
+Repo note: README step 3 covers Logi Options+, OneDrive (pause syncing, keep Files On-Demand), Spotlight and
+transparency. Items 0, 1, 2 and 6 and section 9b belong there too.
 
 ## 4. Cost per month and the limits that matter
 
@@ -73,7 +73,7 @@ step.
 |---|---|---|
 | Claude Code cloud sessions and scheduled tasks | $0 extra; uses Max plan usage ✔ | Hourly minimum; 100 scheduled runs per account per hour ✔; runs are rejected when the usage window is spent unless usage credits are on ✔; a lost GitHub connection pauses tasks, then turns them off after 72 h ✔. Research preview ✔. Per-run time limit is not published |
 | Codex cloud tasks | $0 extra; ChatGPT plan ◐ | Shares a 5-hour usage window with local Codex ◐. Secrets exist only during setup, not while the agent works ◐. Container size and max run time not published ◐ |
-| GitHub Actions, private repos | $0 within the allowance: Free 2,000 min/mo, Pro 3,000 min/mo ◐. Default spending limit is $0, so no surprise bill ◐ | 6 h per job ◐; cron no more often than every 5 min, may run late ◐; the 60-day inactivity shut-off applies to public repos ◐. Since 2026-06-01, Copilot code review on private repos uses these minutes ✔. Hosted runner prices were cut up to 39% from 2026-01-01 ◐; a $0.002/min fee for self-hosted runners was announced, then postponed ◐ |
+| GitHub Actions, private repos | $0 within the allowance: Free 2,000 min/mo, Pro 3,000 min/mo ◐. Default spending limit is $0, so no surprise bill ◐ | 6 h per job ◐; cron no more often than every 5 min, may run late ◐; the 60-day inactivity shut-off applies to public repos ◐. Since 2026-06-01, Copilot code review on private repos uses these minutes ◐. Hosted runner prices were cut up to 39% from 2026-01-01 ◐; a $0.002/min fee for self-hosted runners was announced, then postponed ◐ |
 | Firebase scheduled functions | $0 for up to 3 scheduler jobs, then $0.10/job/month ◐; Blaze plan (card on file) ◐ | Pay-as-you-go over the free tier: set a budget alert |
 | GCP VM | e2-micro free ◐; e2-small about $12/mo, e2-medium about $24/mo ◐; a stopped VM still bills its disk ◐ | e2-micro has 1 GB RAM: fine for a tiny watcher, too small for a browser or Whisper |
 | Vercel | Hobby $0, Pro $20/user/mo ◐ | Hobby cron runs at most once a day ◐; function limit 300 s on Hobby ◐; Hobby is non-commercial ◐ (OM work is commercial) |
@@ -182,12 +182,13 @@ Items to fix or decide:
 
 ## 9. Second round (2026-11-04, Opus helpers)
 
-Four questions from the follow-up. The helpers ran on Opus as Anthony asked for this round. This cloud session has
-no setting that forces Haiku, so the Opus choice held.
+Four questions from the follow-up. The helpers ran on Opus as Anthony asked for this round. `cloud/setup.sh` does set
+`CLAUDE_CODE_SUBAGENT_MODEL=haiku` with FORCE, but it had not been run in this cloud session (there was no
+`~/.claude/settings.json`), so nothing forced Haiku and the Opus choice held.
 
 ### 9a. What actually lowers memory for Claude Code, the Claude app and Chrome
 
-Measured on his Mac: background jobs total about 610 MB, while Claude Code sessions, the Claude app and Chrome use
+Measured on his Mac by the coordinating review session (not re-measured here): background jobs total about 610 MB, while Claude Code sessions, the Claude app and Chrome use
 about 1.3–1.7 GB each. So these three are where the RAM is, not the LaunchAgents. Section 3's LaunchAgent item
 moves down accordingly.
 
@@ -197,8 +198,8 @@ moves down accordingly.
    local (stdio) MCP server.
    - A Mac user with 4 sessions measured about 1.9 GB in MCP servers against 1.7 GB in the Claude Code processes
      themselves ◐ ([issue 28860](https://github.com/anthropics/claude-code/issues/28860)).
-   - Another user measured each server at 120–190 MB, about 1 GB per session. Moving them to one shared HTTP server
-     cost 42 MB in total ◐ ([issue 99831](https://github.com/anthropics/claude-code/issues/99831), open).
+   - In another thread, one user measured their search servers at 120–190 MB each, about 1 GB per session; a
+     different user ran their servers as one shared HTTP daemon and measured 42 MB in total ◐ ([issue 99831](https://github.com/anthropics/claude-code/issues/99831), open).
    - Fixes: turn off unused servers in `/mcp`; prefer `"type": "http"` servers that run once for all sessions; check
      `ps` for MCP processes left behind by closed sessions. One report found about 470 of them
      ([issue 79567](https://github.com/anthropics/claude-code/issues/79567), seen in search only).
@@ -208,12 +209,12 @@ moves down accordingly.
    sessions (`claude --cloud` or claude.ai/code), which "run on cloud infrastructure instead of on your machine" ✔
    ([on the web](https://code.claude.com/docs/en/claude-code-on-the-web)). Only the browser tab stays on the Mac.
 3. **Restart long sessions.** The docs warn when the heap passes 2.5 GB and advise restarting between major tasks
-   (`claude --continue` picks up where it left off). `/compact` also frees memory ✔ (troubleshooting). No measured
+   (`claude --continue` picks up where it left off). `/compact` also frees memory, except in fullscreen rendering ✔ (troubleshooting). No measured
    figure for `/compact` or `/clear`.
-4. **Keep it updated.** Releases 2.1.310–2.1.318 fixed several memory leaks: macOS Bash output, many plugins,
-   subagent results ✔ ([changelog](https://code.claude.com/docs/en/changelog)). No figures given.
-5. **Not a fix:** `NODE_OPTIONS=--max-old-space-size` doesn't apply to the native binary, and a cap would only make
-   it crash sooner ◐ ([issue 20777](https://github.com/anthropics/claude-code/issues/20777)).
+4. **Keep it updated.** Releases 2.1.310–2.1.318 include memory fixes: macOS sessions with many running Bash
+   commands (2.1.318), and two that apply to headless/SDK sessions only (many plugins; many subagents) ✔ ([changelog](https://code.claude.com/docs/en/changelog)). No figures given.
+5. **Not a fix:** `NODE_OPTIONS=--max-old-space-size` doesn't apply to the native (compiled) binary, and a cap means it
+   may crash at the limit ◐ ([issue 20777](https://github.com/anthropics/claude-code/issues/20777)).
 
 **Claude desktop app**
 
@@ -232,7 +233,7 @@ moves down accordingly.
 **Chrome**
 
 1. **Memory Saver on Maximum.**
-   - Google's launch claim was "up to 40% and 10GB less" ◐; Engadget reported up to 30% ◐. Savings depend on how
+   - Google's launch claim was "up to 40% and 10GB less" ◐; one news report said up to 30% ◐. Savings depend on how
      many tabs sit idle.
    - "Balanced" discards tabs only under memory pressure, so it saves less ◐.
    - A discarded tab frees about 90–95% of its memory, per an extension vendor's test ◐
@@ -302,24 +303,25 @@ From Claude Code's own docs ✔:
      inside the Code tab.
   2. **Launch environment.** When the desktop app starts a session, "Claude Code ignores an `env` value from any
      settings file for a variable the launch environment already sets", and the debug log names each ignored
-     variable ✔ ([settings reference](https://code.claude.com/docs/en/settings-reference)). A value saved in the
-     desktop app's local environment editor beats `settings.json`.
+     variable ✔ ([settings reference](https://code.claude.com/docs/en/settings-reference)). A variable set in a
+     saved local environment in the desktop app beats `settings.json`.
 - **Session start cost.** No doc gives a typical starting size; the 86k figure isn't documented anywhere. What loads
   at start ✔ ([context window](https://code.claude.com/docs/en/context-window),
-  [features overview](https://code.claude.com/docs/en/features-overview)):
+  [features overview](https://code.claude.com/docs/en/features-overview), [memory](https://code.claude.com/docs/en/memory),
+  [skills](https://code.claude.com/docs/en/skills)):
   - the system prompt and built-in tools
   - every `CLAUDE.md` in full, including `@` imports (the docs suggest under 200 lines each) and auto memory (first
     200 lines or 25 KB)
   - skill descriptions, which get about 1% of the context window
   - MCP tool names and server instructions; full schemas load only when used, because tool search is on by default
-  The Code tab adds servers from `claude_desktop_config.json` plus its built-in computer-use, browser and preview
-  servers ✔, so desktop starts heavier than the CLI. **`/context`** (also in the Code tab) shows the breakdown.
+  The Code tab adds servers from `claude_desktop_config.json` ✔. Its built-in computer-use, browser and preview
+  servers may add more when turned on; computer use is off by default ○. So desktop may start heavier than the CLI ○. **`/context`** (also in the Code tab) shows the breakdown.
   The documented cuts:
   - turn off unused MCP servers in `/mcp`
   - hide unused skills with `skillOverrides` or `disable-model-invocation: true`
   - trim `CLAUDE.md` and move detail into path-scoped rules or skills
   - `/clear` between tasks
-  ✔ ([costs](https://code.claude.com/docs/en/costs)). His `INSTRUCTIONS.md` is about 160 lines, and the cloud copy
+  ✔ ([costs](https://code.claude.com/docs/en/costs), [features overview](https://code.claude.com/docs/en/features-overview)). His `rules/INSTRUCTIONS.md` is 122 lines, and the cloud copy
   adds a preface. Run `/context` once in the Code tab to see which part of the 86k is his.
 
 ### 9d. Replacing the Mac's signed-in browser job with a cloud one
@@ -375,7 +377,7 @@ OpenAI / Codex
 - ◐ Transcription price: https://cloudprice.net/models/gpt-4o-mini-transcribe, https://costbench.com/software/ai-transcription-apis/openai-whisper/
 
 GitHub
-- ✔ Copilot code review uses Actions minutes from 2026-06-01: https://github.blog/changelog/2026-04-27-github-copilot-code-review-will-start-consuming-github-actions-minutes-on-june-1-2026/
+- ◐ Copilot code review uses Actions minutes from 2026-06-01: https://github.blog/changelog/2026-04-27-github-copilot-code-review-will-start-consuming-github-actions-minutes-on-june-1-2026/
 - ◐ 2026 Actions pricing changes: https://github.blog/changelog/2025-12-16-coming-soon-simpler-pricing-and-a-better-experience-for-github-actions/, https://resources.github.com/actions/2026-pricing-changes-for-github-actions/, https://itbrief.news/story/github-cuts-actions-runner-prices-adds-new-usage-fee
 - ◐ Included minutes: https://www.thepricer.org/how-much-does-github-actions-cost/ (official: https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions)
 - ◐ Scheduled workflow delays and 60-day rule: https://cronping.com/solutions/github-actions, https://discourse.julialang.org/t/ann-required-updates-to-tagbot-yml/49249
@@ -392,7 +394,7 @@ Google
 - ◐ Chrome Memory Saver: https://support.google.com/chrome/answer/12929150, https://www.engadget.com/google-chrome-memory-saver-battery-saver-170334721.html, https://www.superchargebrowser.com/library/chrome-native-memory-saver-review/
 
 Microsoft / Apple
-- ✔ OneDrive Files On-Demand for Mac: https://support.microsoft.com/en-au/onedrive/save-disk-space-with-onedrive-files-on-demand-for-mac
+- ◐ OneDrive Files On-Demand for Mac: https://support.microsoft.com/en-au/onedrive/save-disk-space-with-onedrive-files-on-demand-for-mac
 - ◐ Messages "Keep messages": https://support.apple.com/guide/messages/icht1035/mac, https://discussions.apple.com/thread/253244450
 - ◐ Login Items "Allow in the Background": https://discussions.apple.com/thread/254341579
 
