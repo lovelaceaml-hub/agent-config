@@ -3,8 +3,13 @@
 Anthony's standing rules, hooks and setup for every AI agent he uses, on the Mac and in the cloud.
 
 Cloud sessions (Claude Code on the web, scheduled cloud tasks, Codex cloud) never read `~/.claude` or `~/.codex` on
-the Mac, so without this repo they run with none of his rules. `cloud/setup.sh` fixes that: pasted into a cloud
-environment's setup script, it installs the rules for Claude Code and Codex and sets helpers to Haiku.
+the Mac, so without this repo they run with none of his rules. `cloud/setup.sh` fixes that for Claude Code: pasted into
+a Claude cloud environment's setup script, it installs the rules and sets helpers to Haiku. Claude's Default and Test
+environments have it, checked in a cloud session on 2026-11-04.
+
+It does not work for Codex cloud. Tested 2026-11-04: a Codex task starts with an empty home folder, so nothing the
+install script writes to `~/.codex` is there when the task runs. Codex cloud tasks only get the `AGENTS.md` in their
+own repos, so repos used in Codex cloud keep their own copies of the rules for now.
 
 | Path | What it is |
 |---|---|
@@ -35,8 +40,8 @@ These need his own sign-in, a signature or a system setting, so agents prepare t
 1. **Claude Code cloud environment.** claude.ai/code > Environments > new environment "anthony-default": network
    Trusted, paste `cloud/setup.sh` as the setup script. Then in a terminal run `claude` and `/remote-env` to make it
    the default.
-2. **Codex cloud environment.** In Codex's cloud environment settings, paste `cloud/setup.sh` into the setup script
-   for each repo environment. In the Codex CLI, run `/hooks` and trust "Cloud-first check".
+2. **Codex hook.** In the Codex CLI, run `/hooks` and trust "Cloud-first check". Do not paste `cloud/setup.sh` into
+   Codex cloud environments: see the note at the top.
 3. **Mac load (15 minutes).** Logi Options+ > Settings: turn off or restart the Plugin Service. OneDrive menu-bar icon
    > Pause syncing while working; keep Files On-Demand on. System Settings > Spotlight > Search Privacy: add
    `~/Projects`, `~/OM - Revenue Cycle Management` and the OneDrive folder. Accessibility > Display: Reduce

@@ -140,7 +140,7 @@ when the RCM sessions are finished to keep it simple.
 | 1 | Answer the PR's two questions | Nothing to undo |
 | 2 | Merge the PR. This changes only the repo, not the Mac or any session | Revert the merge |
 | 3 | `bash ~/Projects/agent-config/scripts/apply-one-copy.sh --apply`, straight after step 2. Stops by itself if a live rules file changed since the snapshot | `--undo` on the same script |
-| 4 | Paste `cloud/setup.sh` into each cloud environment | Paste the earlier version from git history |
+| 4 | Paste `cloud/setup.sh` into each Claude cloud environment (done 2026-11-04). Codex cloud can't use it, see the README | Paste the earlier version from git history |
 | 5 | Create the cloud scheduled task above | Delete the task |
 | 6 | Spreadsheets to a pointer, then the others, one PR each, with the budget lowered each time | Revert, then apply again |
-| 7 | Repos: link `CLAUDE.md` to `AGENTS.md` and remove the full-suite copy, one repo PR at a time, only after step 4 is confirmed | Revert that repo's PR |
+| 7 | Repos: link `CLAUDE.md` to `AGENTS.md` and remove the full-suite copy, one repo PR at a time, only after step 4 is confirmed. Repos used in Codex cloud keep their copy, because their `AGENTS.md` is all Codex cloud tasks get | Revert that repo's PR |
