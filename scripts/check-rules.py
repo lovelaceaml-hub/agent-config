@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prove the one-copy rules file lost nothing.
 
-Every sentence and every quoted phrase in the 2026-11-03 snapshots must appear in rules/INSTRUCTIONS.md or
+Every sentence and every quoted phrase in the 2026-11-04 snapshots must appear in rules/INSTRUCTIONS.md or
 rules/cloud-preface.md, or be listed with its reason in rules/not-carried.md. Also fails on a rule heading repeated
 inside the rules file or in a thin pointer file, and on em or en dashes. Standard library only.
 """
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SNAP = ROOT / "rules" / "snapshots" / "2026-11-03"
+SNAP = ROOT / "rules" / "snapshots" / "2026-11-04"
 
 
 def norm(text):

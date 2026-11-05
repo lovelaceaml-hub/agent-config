@@ -3,15 +3,15 @@
 #   bash scripts/apply-one-copy.sh            show what would change, touch nothing
 #   bash scripts/apply-one-copy.sh --apply    back up, then change the six live paths
 #   bash scripts/apply-one-copy.sh --undo     put the backed-up files back
-# It stops if a live rules file changed after the 2026-11-03 snapshot, so no newer rule gets overwritten.
+# It stops if a live rules file changed after the 2026-11-04 snapshot, so no newer rule gets overwritten.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$PWD
-BACKUP="$HOME/.claude/backups/rules-before-one-copy-2026-11-03"
+BACKUP="$HOME/.claude/backups/rules-before-one-copy-2026-11-04"
 mode=${1:-show}
 hash_of() { if [ -e "$1" ]; then shasum -a 256 "$1" | awk '{print $1}'; else echo missing; fi; }
 
-# name in rules/snapshots/2026-11-03 | live path under $HOME
+# name in rules/snapshots/2026-11-04 | live path under $HOME
 PAIRS="claude-AGENTS.md|.claude/AGENTS.md
 claude-CLAUDE.md|.claude/CLAUDE.md
 claude-INSTRUCTIONS.md|.claude/INSTRUCTIONS.md
@@ -33,7 +33,7 @@ fi
 python3 -I scripts/check-rules.py
 changed=0
 while IFS='|' read -r snap live; do
-  if [ "$(hash_of "$HOME/$live")" != "$(hash_of "rules/snapshots/2026-11-03/$snap")" ]; then
+  if [ "$(hash_of "$HOME/$live")" != "$(hash_of "rules/snapshots/2026-11-04/$snap")" ]; then
     echo "CHANGED SINCE SNAPSHOT: ~/$live"
     changed=1
   fi
