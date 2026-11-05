@@ -1,7 +1,7 @@
 #!/bin/bash
 # Copy the live rules and hook from the Mac into this repo, rebuild cloud/setup.sh, and push.
 # Run after changing ~/.claude/INSTRUCTIONS.md or the hook. Then paste cloud/setup.sh into each cloud environment
-# again (Claude Code: claude.ai/code > environment settings; Codex: its cloud environment's setup script).
+# again (Claude Code: claude.ai/code > environment settings). Codex cloud can't use it; see the README.
 set -e
 cd "$(dirname "$0")/.."
 cp "$HOME/.claude/INSTRUCTIONS.md" rules/INSTRUCTIONS.md
