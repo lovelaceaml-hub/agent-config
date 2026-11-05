@@ -9,9 +9,19 @@ environment's setup script, it installs the rules for Claude Code and Codex and 
 | Path | What it is |
 |---|---|
 | `rules/INSTRUCTIONS.md` | Copy of `~/.claude/INSTRUCTIONS.md` (the Mac file is the source of truth) |
+| `rules/thin/` | Short pointer files that replace the old duplicate rule files on the Mac |
+| `rules/not-carried.md` | Every old sentence left out on purpose, with the reason |
+| `rules/snapshots/2026-11-04/` | The live rule files as they were before the one-copy change |
+| `scripts/check-rules.py` | Proves no rule or quoted word was lost against the snapshots; fails on repeats |
+| `scripts/apply-one-copy.sh` | Puts the one-copy rules live on the Mac (shows the plan by default; `--apply`, `--undo`) |
+| `docs/TOKEN-COUNT-2026-11-03.md` | Before and after token counts |
+| `docs/RULES-STRUCTURE-AND-UPKEEP.md` | How each tool loads files, the layout, the upkeep routine and the rollout |
+| `scripts/rules-tidy.py` | Read-only check for repeats, contradictions, stale facts and length (`config/rules-tidy.json`) |
+| `scripts/mac-inventory.py` | Mac only: records whether paths and skills named in the rules still exist |
+| `rules/proposed/` | A later step, not live: the Spreadsheets rule as a pointer plus an on-demand file |
 | `rules/cloud-preface.md` | Cloud-only notes put in front of the rules |
 | `cloud/setup.sh` | Generated setup script for cloud environments; do not edit by hand |
-| `hooks/cloud-first-check.sh` | Copy of the Mac's cloud-first hook (Claude Code asks, Codex blocks) |
+| `hooks/cloud-first-check.sh` | Copy of the Mac's cloud-first hook (Claude Code asks; Codex only gets a reminder) |
 | `otel/` | Usage telemetry setup (free Grafana Cloud tier), prompts never exported |
 | `scripts/sync.sh` | Copy the Mac's rules and hook here, rebuild, push |
 

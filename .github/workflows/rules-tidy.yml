@@ -1,0 +1,51 @@
+# Checks the rules for repeats, likely contradictions, stale facts, length and the token budget.
+# Manual dispatch only. No schedule until Anthony approves one; see docs/RULES-STRUCTURE-AND-UPKEEP.md.
+name: Rules tidy
+on:
+  workflow_dispatch:
+    inputs:
+      open_draft_pr:
+        description: "Open a draft PR with any new findings"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr list --state all --head claude/rules-tidy-proposal --limit 20 --json body -q '.[].body' > /tmp/seen.txt || true
+          set +e
+          python3 -I scripts/rules-tidy.py --seen /tmp/seen.txt --report /tmp/report.md
+          code=$?
+          set -e
+          [ "$code" = 0 ] || [ "$code" = 3 ] || exit "$code"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ -f /tmp/report.md ] && cat /tmp/report.md >> "$GITHUB_STEP_SUMMARY" || echo "Nothing to do." >> "$GITHUB_STEP_SUMMARY"
+      - name: Open draft PR
+        if: steps.check.outputs.code == '3' && inputs.open_draft_pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Anthony Lovelace"
+          git config user.email "lovelaceaml-hub@users.noreply.github.com"
+          git checkout -B claude/rules-tidy-proposal
+          mkdir -p docs/rules-tidy
+          cp /tmp/report.md docs/rules-tidy/latest.md
+          git add docs/rules-tidy/latest.md
+          git commit -m "Rules tidy suggestions"
+          git push --force-with-lease origin claude/rules-tidy-proposal
+          if [ -z "$(gh pr list --state open --head claude/rules-tidy-proposal --json number -q '.[].number')" ]; then
+            gh pr create --draft --title "Rules tidy suggestions" --body-file /tmp/report.md
+          else
+            gh pr edit claude/rules-tidy-proposal --body-file /tmp/report.md
+          fi
