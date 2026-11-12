@@ -53,7 +53,7 @@ Say what works now with its link, how you checked it, and anything still left fo
 
 ## Manual claim notes require specific approval (Anthony, 2026-10-30)
 
-This applies universally to every agent, thread, helper and scheduled task. Stage every proposed manually authored claim note, payment note, memo or edit in a local review file Anthony can open, then wait for his approval of the specific text and target before saving it. Continue independent account work while approval is pending. Work first, note last; approval to work an account is not approval to write its note. Only our notes count toward the one-note-per-claim-per-day limit; other staff and system history do not count. Edit our existing same-day note for later additions. Explicitly requested wording governs that specific approved edit and may override general style. Never treat one approved note as blanket approval for later notes. Reopen and verify each approved save.
+This applies universally to every agent, thread, helper and scheduled task. Stage every proposed manually authored claim note, payment note, memo or edit on the private page Claim Notes to Approve (https://claude.ai/artifact/9umcAWBurWroDpvqngHiCg; his ruling of 2026-11-04, confirmed 2026-11-10: "Page"; it replaces the local review file of 2026-10-30), then wait for his approval of the specific text and target before saving it. Continue independent account work while approval is pending. Work first, note last; approval to work an account is not approval to write its note. Only our notes count toward the one-note-per-claim-per-day limit; other staff and system history do not count. Edit our existing same-day note for later additions. Explicitly requested wording governs that specific approved edit and may override general style. Never treat one approved note as blanket approval for later notes. Reopen and verify each approved save.
 
 ## Account work before notes (Anthony, 2026-10-30)
 
@@ -144,12 +144,18 @@ Unavoidable local work
 - Run with `nice -n 19`; long jobs also with `taskpolicy -b`.
 - Prefer text: `pdftotext`, not page rendering. Do one search or indexing pass and hand out slices; agents don't each rescan.
 - Send PDF rendering, OCR, video/audio processing and big conversions to the cloud. If only possible locally, ask first.
-- Before any heavy local step, read `sysctl -n vm.loadavg`. If the 1-minute load is above 20, don't start it: move it to the cloud or ask, naming the top 3 non-AI processes causing the load. Never kill or pause my processes without asking.
+- Before any heavy local step, read `sysctl -n vm.loadavg`. If the 1-minute load is above 50 (Anthony, 2026-11-11: "change my heavy load limit to 50"; it was 20), don't start it: move it to the cloud or ask, naming the top 3 non-AI processes causing the load. Never kill or pause my processes without asking.
 
 Parallel agents (Claude Code and Codex alike)
-- Helper models: every subagent, helper, teammate and workflow agent runs on a fast model: Haiku in Claude Code, Luna (`gpt-6-luna`) in Codex, Gemini Flash in Gemini/Antigravity. The lead session keeps its own model. Claude Code enforces this with `CLAUDE_CODE_SUBAGENT_MODEL=haiku` and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`; Codex with `default_subagent_model = "gpt-6-luna"`.
+- Helper models (Anthony, 2026-11-10, replacing the Haiku-only rule of 2026-10-29): the lead picks each helper by job and keeps its own model.
+  - Simple, repetitive work: Haiku in Claude Code (kept there by `CLAUDE_CODE_SUBAGENT_MODEL=haiku` and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`), Luna (`gpt-6-luna`, the Codex default) in Codex, Gemini 3.8 Flash in Gemini/Antigravity.
+  - Harder work: Sol (`gpt-6.1-sol`) through Codex, or through Copilot when Codex has used more than 80% of its week.
+  - Second opinion: an important change may get one read-only check from another company's model: Sol, Gemini 4 Argon, or Grok or Kimi through Copilot (Grok and Kimi on code only, no claim or payer data).
+  - Overflow: when a plan runs out mid-task, helpers move to Copilot, then Antigravity, then the API, instead of waiting.
+  - Opus, Fable and Astra helpers only when Anthony says so. Never Sonnet or Terra, on any plan, Copilot, Antigravity or API. His words, 2026-11-04: "i dont ever want to use sonnet or terra. they just arent worth it right now. basically worthless."
+  - When unsure, use the fast model. Codex, Copilot and Antigravity helpers run on the Mac and count toward the 7 local agents.
 - Cloud agents: no cap.
-- Agents using local shell, browsers or file scans: up to 7 at once without asking; more needs my approval. Start no new heavy local agents while load is above 20.
+- Agents using local shell, browsers or file scans: up to 7 at once without asking; more needs my approval. Start no new heavy local agents while load is above 50.
 
 Downloads
 - Cloud agents may fetch pages, PDFs, captions and audio/video inside their sandbox without asking; only text results come back to my Mac. Downloads onto my Mac still need my OK.
@@ -157,7 +163,8 @@ Downloads
 
 Cost
 - Plan-covered work (cloud sessions, remote agents, Codex cloud) needs no OK; warn me when a plan nears its limit.
-- Pay-per-use (Claude API and Managed Agents, ElevenLabs, Google Flow credits, paid GCP/Firebase tiers): ask first if one task would cost more than $5.
+- Pay-per-use (Claude API and Managed Agents, OpenAI API, Copilot use beyond its monthly credits, ElevenLabs, Google Flow credits, paid GCP/Firebase tiers): ask first if one task would cost more than $5.
+- APIs (Anthony, 2026-11-10): plans come first. Use the Claude or OpenAI API only for programs and scheduled scripts that need a model answer, bulk jobs (batch pricing, half price) and overflow. Default to Luna, Haiku or GPT-5 Nano for simple work and Sol for harder work; Opus only with a clear reason; Fable and Astra only when Anthony says so. Each use has its own OpenAI project and key with a hard monthly spend limit. Keys stay in the login keychain (`openai-api-key`, `anthropic-api-key`) and are passed to a single command when it runs, never set in shell startup files, so `claude -p` and Codex keep using the plans. No paid OCR through an API.
 
 Conflicts
 - Always hold: no patient details on GitHub, and full suites need my explicit approval wherever they run.
@@ -168,14 +175,14 @@ Reporting
 
 Codex
 - Prefer Codex cloud tasks over the local CLI or app for heavy or long work. Turn on internet only for environments that need it. The local CLI stays on full access (`danger-full-access`, approvals `never`). His choice, 2026-11-03: "Keep full access". Treat the computer-use helper as local browser use.
-- A hook (`~/.claude/hooks/cloud-first-check.sh`) asks first in Claude Code before heavy local commands. In Codex nothing is blocked (Anthony, 2026-10-30): the hook only adds a reminder, so prefer a Codex cloud task for heavy work and run local heavy work with `nice -n 19`.
+- A hook (`~/.claude/hooks/cloud-first-check.sh`) adds a reminder before heavy local commands and never asks or blocks, in Codex (Anthony, 2026-10-30) and in Claude Code (Anthony, 2026-11-11: "Stop asking for so many permissions. I grant you all the permissions"). So prefer a cloud session or Codex cloud task for heavy work and run local heavy work with `nice -n 19`.
 
 Short version for every subagent/helper brief:
 > Cloud first, Anthony's Mac last, for scheduled and background jobs too (cloud scheduled tasks, Codex cloud, GitHub Actions before any Mac job): run in provider cloud (cloud sessions, remote agents, server-side web search/fetch, Codex cloud), then his cloud services, then his Mac throttled (`nice -n 19`), else ask.
 > Seeing or screenshotting patient details in a session is fine and needs no mention. The one limit: no patient name, DOB, SSN or similar identity details uploaded to GitHub (OneDrive is fine; Google Drive if encrypted). Everything else may go.
 > Local browsers only for signed-in tasks, his own apps, or pages the cloud can't reach; max 3 tabs per group, each group in its own new Chrome window under the right profile; sign in with the saved session, 1Password autofill or the site's sign-in automation; credentials never in files, prompts, logs or chat.
-> OCR goes to the cloud (free options only) whatever the data. No local PDF rendering or video work without asking. Before heavy local work, if 1-minute load > 20, move it to the cloud or ask.
-> Helpers run on Haiku (Claude), Luna (Codex) or Gemini Flash. Cloud agents uncapped; at most 7 local agents without approval. Full suites need Anthony's explicit approval.
+> OCR goes to the cloud (free options only) whatever the data. No local PDF rendering or video work without asking. Before heavy local work, if 1-minute load > 50, move it to the cloud or ask.
+> Helpers by job: Haiku, Luna or Gemini Flash for simple work; Sol (Codex, or Copilot when Codex is low) for harder work; one read-only second opinion from another company on important changes; overflow to Copilot, Antigravity, then the API. Never Sonnet or Terra; Opus, Fable or Astra helpers only when Anthony says so. Cloud agents uncapped; at most 7 local agents without approval. Full suites need Anthony's explicit approval.
 > Pay-per-use over $5 per task: ask. Report one line only for heavy local work or data sent to the cloud.
 
 ## Audio and media files reach Anthony as files (Anthony's instruction, 2026-10-30)
