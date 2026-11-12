@@ -5,7 +5,7 @@ Anthony's standing rules, hooks and setup for every AI agent he uses, on the Mac
 Cloud sessions (Claude Code on the web, scheduled cloud tasks, Codex cloud) never read `~/.claude` or `~/.codex` on
 the Mac, so without this repo they run with none of his rules. `cloud/setup.sh` fixes that for Claude Code: pasted into
 a Claude cloud environment's setup script, it installs the rules and sets helpers to Haiku. Claude's Default and Test
-environments have it, checked in a cloud session on 2026-11-04.
+environments have it, last refreshed 2026-11-11 and read back to match `cloud/setup.sh`.
 
 It does not work for Codex cloud. Tested 2026-11-04: a Codex task starts with an empty home folder, so nothing the
 install script writes to `~/.codex` is there when the task runs. Codex cloud tasks only get the `AGENTS.md` in their
@@ -25,8 +25,9 @@ own repos, so repos used in Codex cloud keep their own copies of the rules for n
 | `scripts/mac-inventory.py` | Mac only: records whether paths and skills named in the rules still exist |
 | `rules/proposed/` | A later step, not live: the Spreadsheets rule as a pointer plus an on-demand file |
 | `rules/cloud-preface.md` | Cloud-only notes put in front of the rules |
+| `docs/HANDOFF.md` | Current status and what to do after a rule change |
 | `cloud/setup.sh` | Generated setup script for cloud environments; do not edit by hand |
-| `hooks/cloud-first-check.sh` | Copy of the Mac's cloud-first hook (Claude Code asks; Codex only gets a reminder) |
+| `hooks/cloud-first-check.sh` | Copy of the Mac's cloud-first hook (reminds only, never asks; load limit 50 since 2026-11-11) |
 | `otel/` | Usage telemetry setup (free Grafana Cloud tier), prompts never exported |
 | `scripts/sync.sh` | Copy the Mac's rules and hook here, rebuild, push |
 
