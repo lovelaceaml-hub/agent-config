@@ -91,6 +91,13 @@ def main():
     print(json.dumps(restore(Path(__file__).resolve().parent, target), indent=2))
     if a.files_only:
         return
+    # Install the verified native CLI before the legacy restore step. The legacy
+    # shell installer sees the existing agy executable and preserves it.
+    subprocess.run(
+        [sys.executable, str(Path(__file__).resolve().parent / "install_agy.py"),
+         "--dir", str(Path.home() / ".local/bin")],
+        check=True,
+    )
     subprocess.run(
         [sys.executable, str(target / "workflow/restore.py"), "--apply"], check=True
     )
