@@ -1,0 +1,25 @@
+{
+  "target_environment": "personal-development",
+  "cross_chat_authentication": "NOT VERIFIED",
+  "current_shell": "unavailable during verification",
+  "environment_configuration_tools": "not exposed in this chat",
+  "tests_on_original_machine": {
+    "antigravity": {
+      "version": "1.5.10",
+      "clean_native_install": "passed in empty directory; official SHA-512 verified",
+      "subscription_prompt": "passed using saved account login; API-key and ADC modes removed"
+    },
+    "claude": {
+      "authentication": "claude.ai Max subscription",
+      "subscription_prompt": "blocked by HTTP 429 usage_limit_reached: weekly limit",
+      "api_fallback": false
+    }
+  },
+  "remaining": [
+    "Attach editable personal-development setup context",
+    "Configure supported secure subscription credential persistence; do not put tokens in Git",
+    "Publish environment",
+    "Launch separate fresh chat and verify both subscriptions and all other CLI logins"
+  ],
+  "api_billing_used": false
+}
