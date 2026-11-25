@@ -1,14 +1,10 @@
-# agent-config handoff
+# Agent configuration handoff
 
-## Current status (2026-11-11)
+Updated November 25, 2026.
 
-- Rules copy (`rules/INSTRUCTIONS.md`) and hook copy match the Mac. Heavy load limit is 50 (was 20), Anthony's
-  instruction of 2026-11-11.
-- `cloud/setup.sh` was pasted into both Claude Code cloud environments (Default and Test) on 2026-11-11 and read back
-  after a page reload: both match the file. Before that they held the 2026-11-04 version.
-- Codex cloud still can't use `cloud/setup.sh` (see the README).
+- The local shared file and published claude-config instructions match. The canonical cloud rules and the AI Usage Dashboard pilot carry matching generated revision `3239016bd2aa0773`.
+- This compatibility setup now uses the exact shared snapshot recorded in `rules/source.json`. Company workflow rules stay with the owning project. The cloud preface no longer duplicates model choices or host limits.
+- Claude cloud Default and Test were last independently confirmed on November 11, 2026. The new script in this repo is not considered installed there until both saved environment settings are read back and checked in a fresh session.
+- Codex cloud does not load this installer. Use the owning repository's AGENTS.md and handoff. Dot uses its own saved instructions.
 
-## Next time the rules change
-
-Run `bash ~/Projects/agent-config/scripts/sync.sh`, then paste `cloud/setup.sh` into Default and Test again
-(claude.ai/code, environment menu, gear icon, Setup script) and read it back.
+Next refresh: follow [ownership and upkeep](RULES-STRUCTURE-AND-UPKEEP.md). Do not rerun the 2026 Mac migration to deploy updates. No project full suite is needed for a documentation refresh.
