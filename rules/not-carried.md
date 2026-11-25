@@ -1,6 +1,6 @@
 # Sentences deliberately not carried into rules/INSTRUCTIONS.md
 
-scripts/check-rules.py reads this list. Each line is the old sentence, ` :: `, and the reason.
+Historical one-copy migration record. It is not used to build or validate the current cloud setup. Each entry records an old sentence and why it was omitted at that time.
 
 - @AGENTS.md @INSTRUCTIONS.md :: import line, replaced by CLAUDE.md linking straight to INSTRUCTIONS.md
 - Working with Anthony :: old title; the rules under it are carried

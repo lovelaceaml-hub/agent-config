@@ -1,29 +1,8 @@
-# Anthony's standing rules (cloud copy)
+# Anthony's standing rules (Claude cloud setup)
 
-You are running in a cloud environment, not on Anthony's Mac. These are his global rules, installed by the
-environment's setup script from github.com/lovelaceaml-hub/agent-config. Follow them exactly as on his Mac, with
-these cloud notes:
+This setup uses the published general rules from claude-config. Load the owning project's instructions before doing its work. Company workflows belong in that project, not here or in a non-work helper brief.
 
-- The Mac-load checks (load average, `nice`, the 7-local-agent cap) apply to his Mac, not to this sandbox. Heavy work
-  belongs here.
-- The patient-details rule applies here as written: the one limit is that no patient name, DOB, SSN or similar
-  identity details are uploaded to GitHub.
-- Full suites still need his explicit approval, quoted in the brief, wherever they run.
-- Pass the short version at the end of these rules to every helper, and run helpers on Haiku (Claude), Luna (Codex)
-  or Gemini Flash.
-
-## Cloud sessions
-
-- You may be running in a cloud session or a Claude routine with no Mac. The Mac's home folder, its
-  Claude settings folder, the Keychain, launchd jobs and local MCP servers are not available. If
-  `$HOME/Projects` does not exist, you are in the cloud: use repository-relative paths, skip steps
-  marked Mac only, and say what you skipped.
-- Never write a Mac home path into a file, commit message or pull request.
-- Push your branch and open a pull request. Merging, deploying, changing secrets or console
-  settings, and deleting anything still need Anthony's approval for that exact action.
-- Anything only Anthony can do (console clicks, secrets, sign-ins, approvals on his phone) goes in
-  the "What you need to do" list as numbered, copy-paste steps.
-- Work only inside the repositories cloned into this session, and follow each repository's own CLAUDE.md or AGENTS.md.
-- Use the provider's secret store (GitHub Actions secrets, the routine environment, Supabase secrets).
-- Every project keeps a README with quick links, a `docs/HANDOFF.md` with current status, and one line in the projects-index README (name, live link, repo, handoff, short status).
-- Finished files belong in Git or Google Drive, never left only inside a cloud session.
+- Use cloud resources first. Mac load and local-helper limits apply to Anthony's Mac, not to this environment. Use the current model choices and test limits in the rules below; do not infer that a Mac-only launcher is available here.
+- Use only supported tools, approved project storage and the provider's secret store. If a required Mac file, saved session, launcher or connector is unavailable, use an approved equivalent or say which step is blocked. Do not transfer project data simply to make a tool available.
+- Follow the owning repository's instructions. Keep branches scoped, verify the requested change, and do not treat permission to merge as permission to deploy or run a full suite.
+- In a Codex cloud session, use the repository's own AGENTS.md and the current task brief. The Claude environment setup does not install rules into a separate Codex cloud task.
