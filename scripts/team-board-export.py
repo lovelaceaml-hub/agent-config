@@ -205,8 +205,27 @@ def gate() -> list[dict]:
     for m in re.finditer(r"^### (\S+ \S+) UTC (\S+) \((\w+)\): (\w+)\s*\n+(.*?)(?=^### |\Z)",
                          file_text("GATE.md"), re.M | re.S):
         at, branch, sha, outcome, reason = m.groups()
+        prev = rows[-1] if rows else None
+        if prev and (prev["branch"], prev["commit"], prev["outcome"]) == (branch, sha, outcome.capitalize()):
+            # The gate logs a waiting branch every hour: keep the newest entry and count the repeats.
+            prev["repeats"] = prev.get("repeats", 1) + 1
+            prev["since"] = at.replace(" ", "T") + ":00Z"
+            continue
         rows.append({"id": f"{at} {branch}", "at": at.replace(" ", "T") + ":00Z", "branch": branch, "commit": sha,
                      "outcome": outcome.capitalize(), "reason": " ".join(reason.split())})
+    return rows
+
+
+# The page's database refuses a document over 262,144 bytes (seen 2026-12-02: gate and updates went
+# unrefreshed from 2026-11-29 because each had grown past it). Keep the newest rows within a margin.
+DOC_BYTE_LIMIT = 230_000
+
+
+def fit(rows: list[dict]) -> list[dict]:
+    """Drop the oldest rows (lists are newest first) until the stored document fits the limit."""
+    size = lambda r: len(json.dumps({"rows": r, "at": "2026-01-01T00:00:00Z"}, ensure_ascii=False).encode())
+    while rows and size(rows) > DOC_BYTE_LIMIT:
+        rows = rows[: max(1, int(len(rows) * 0.95))] if len(rows) > 20 else rows[:-1]
     return rows
 
 
@@ -257,7 +276,7 @@ def main() -> None:
         git("fetch", "-q", "origin", f"+refs/heads/{BRANCH}:refs/remotes/origin/{BRANCH}")
     out.mkdir(parents=True, exist_ok=True)
     for name, rows in (("questions", questions()), ("ranked", ranked()), ("activity", activity()),
-                       ("agents", agents()), ("gate", gate()), ("brief", brief()), ("updates", updates())):
+                       ("agents", agents()), ("gate", fit(gate())), ("brief", brief()), ("updates", fit(updates()))):
         (out / f"{name}.json").write_text(json.dumps(rows, indent=1))
         print(f"{name}: {len(rows)} rows")
 
