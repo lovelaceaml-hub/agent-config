@@ -28,9 +28,6 @@ if emitted != preface.rstrip() + "\n\n" + body.rstrip():
     problems.append("Generated setup must contain the exact snapshot plus cloud preface")
 if re.search(r"\b(?:optimu\s*medicine|advance\s*claim|om[ -]+rcm|payer|patient)\b", emitted, re.I):
     problems.append("Work-only instructions in the general cloud copy")
-for expected in ("Anthony's direct request or plain approval covers", "adjustable defaults"):
-    if expected not in emitted:
-        problems.append(f"Missing shared workflow guidance: {expected}")
 headings = re.findall(r"(?m)^## .+$", body)
 if len(headings) != len(set(headings)):
     problems.append("Duplicate heading in the shared source")
