@@ -87,7 +87,7 @@ if [ "$high" = 1 ]; then
   last=$(stat -f %m "$REMIND_STAMP" 2>/dev/null || echo 0)
   [ $(( $(date +%s) - last )) -lt "$REMIND_EVERY" ] && exit 0
   touch "$REMIND_STAMP"
-  ctx="Cloud-first reminder: Mac 1-minute load is ${load} (above ${THRESHOLD}). Keep local work light, use nice -n 19, start no new heavy local jobs or agents; move heavy work to the cloud or ask Anthony. Top non-AI processes: $(top_procs)."
+  ctx="Cloud-first reminder: Mac 1-minute load is ${load} (above ${THRESHOLD}). Keep local work light, use nice -n 19, prefer cloud or a lighter local approach for heavy jobs; use nice -n 19 for long local runs. Top non-AI processes: $(top_procs)."
   jq -n --arg c "$ctx" '{hookSpecificOutput:{hookEventName:"PreToolUse",additionalContext:$c}}'
 fi
 exit 0
