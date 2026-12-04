@@ -19,19 +19,6 @@ cat > "$HOME/.claude/CLAUDE.md" <<'{MARK}'
 {RULES.rstrip()}
 {MARK}
 cp "$HOME/.claude/CLAUDE.md" "$HOME/.codex/AGENTS.md"
-# Helpers run on Haiku (Anthony's instruction, 2026-10-30).
-settings="$HOME/.claude/settings.json"
-[ -s "$settings" ] || echo '{{}}' > "$settings"
-if command -v jq >/dev/null; then
-  jq '.env.CLAUDE_CODE_SUBAGENT_MODEL="haiku" | .env.CLAUDE_CODE_SUBAGENT_MODEL_FORCE="1"' "$settings" > "$settings.tmp" && mv "$settings.tmp" "$settings"
-else
-  python3 - "$settings" <<'EOF_PY'
-import json, sys
-p = sys.argv[1]; s = json.load(open(p))
-s.setdefault("env", {{}}).update(CLAUDE_CODE_SUBAGENT_MODEL="haiku", CLAUDE_CODE_SUBAGENT_MODEL_FORCE="1")
-json.dump(s, open(p, "w"), indent=2)
-EOF_PY
-fi
 echo "Anthony's standing rules installed for Claude Code and Codex."
 """
 out = ROOT / "cloud" / "setup.sh"
