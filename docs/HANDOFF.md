@@ -6,6 +6,12 @@
 - The generated Claude Cloud installer writes one combined instructions file. Claude Code and a co-located Codex client use short links to it. Separate Codex Cloud jobs use the target repo's instructions; this installer does not change them.
 - The snapshot check and repeated installation into a fresh temporary home passed. A repository update does not change any already-saved cloud template or in-flight job; verify template readback and a fresh session separately.
 
+## Verified Claude Cloud rollout, December 4, 2026
+
+- Saved the exact installer from [agent-config 2ed3317](https://github.com/lovelaceaml-hub/agent-config/blob/2ed3317e47dd95b823126dd1d7470c2c25cb079c/cloud/setup.sh) to both Claude Cloud environments, without changing repositories, network settings, or secrets.
+- Fresh [Default](https://claude.ai/code/session_01DSHsMcSj8UdyvZPM2K6tJV) and [Test](https://claude.ai/code/session_01DSHsMcqJSNFZ7qKm7iZg2d) Linux sessions verified both link targets, byte parity, and the projects index identifier. Both produced installed-file SHA-256 `fe584103f83d81086b77cda16206077e1fe917a770d3ce9662732eb38c111b91`, matching the locally verified installer output.
+- Did not alter existing sessions. Separate Codex Cloud, Dot, and other providers are outside this installer.
+
 ## Refresh
 
 1. Publish the intended change to the canonical `claude-config` main branch and verify its commit.
