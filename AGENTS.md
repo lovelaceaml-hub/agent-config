@@ -7,4 +7,4 @@ Global instructions live at `~/.claude/INSTRUCTIONS.md` (`lovelaceaml-hub/claude
   `bash scripts/sync.sh <claude-config-commit-sha>`
 - Verify before pushing:
   `python3 -I scripts/check-rules.py`
-- Keep this repo private; `rules/snapshots/` and `rules/not-carried.md` are historical reference only.
+- Keep this repo private.

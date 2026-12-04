@@ -9,8 +9,7 @@ Compatibility setup for Anthony's Claude cloud environments. The editable shared
 | `cloud/setup.sh` | Generated Claude cloud setup |
 | `docs/HANDOFF.md` | Current verification and rollout status |
 | `docs/RULES-STRUCTURE-AND-UPKEEP.md` | Ownership, refresh, and verification |
-| `rules/snapshots/`, `rules/not-carried.md` | Private historical reference only. Never install or propagate from these files. |
-| `hooks/`, `otel/` | Supporting tooling, not an instruction source |
+| `otel/` | Supporting telemetry helper, not an instruction source |
 
 To refresh, use a verified published claude-config commit with `bash scripts/sync.sh <commit>`. It only updates this checkout. Review the diff and run `python3 -I scripts/check-rules.py` before publishing. Neither publishing nor merging changes an already-saved cloud environment. See the handoff for what was checked.
 
