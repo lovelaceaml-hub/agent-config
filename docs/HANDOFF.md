@@ -1,11 +1,12 @@
-# Agent configuration handoff
+# agent-config Handoff
 
-Updated December 4, 2026.
+## Current State
+- Synced with `lovelaceaml-hub/claude-config` commit `e5fad56e05eba275733b67ec0a8f88afe4a9a0d9` (2026-12-04).
+- `cloud/setup.sh`, `rules/INSTRUCTIONS.md`, and `rules/source.json` verified cleanly via `python3 -I scripts/check-rules.py`.
+- Removed obsolete `rules/proposed/` (superseded by `~/.claude/INSTRUCTIONS.md`).
+- Added standard `AGENTS.md` and `CLAUDE.md` (`@AGENTS.md`).
 
-- The cloud installer is generated from the canonical shared instructions at `0b7a0cc873f0f6c6bf3fc77dd73f020309015e87`, recorded in `rules/source.json`.
-- Cloud setup wording now carries direct requests through ordinary completion steps and treats local procedures as adaptable defaults.
-- The generated installer passed `python3 -I scripts/check-rules.py` and `bash -n cloud/setup.sh`.
-- Saved Claude cloud Default and Test were updated December 4, 2026. A fresh read-only session in each environment read the installed authorization line from its own Claude instructions. [Default verification](https://claude.ai/code/session_01DSHsMfST6gbgHVFLMGcGuz) · [Test verification](https://claude.ai/code/d7fa0d7a-037e-44b1-b5a9-8ca628fded70).
-- Codex cloud loads the target repository's AGENTS.md and task brief. Dot uses its own saved instructions.
-
-Use the [ownership and upkeep guide](RULES-STRUCTURE-AND-UPKEEP.md) when refreshing the snapshot.
+## Refresh Workflow
+1. Edit `/Users/anthony/.claude/INSTRUCTIONS.md`, commit, and push `claude-config`.
+2. Run `bash scripts/sync.sh <commit>` in `~/Projects/agent-config`.
+3. Run `python3 -I scripts/check-rules.py`, then commit and push.
