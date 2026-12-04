@@ -3,7 +3,7 @@
 | Scope | Editable home | Verification |
 |---|---|---|
 | General rules shared by local AI clients | [claude-config INSTRUCTIONS.md](https://github.com/lovelaceaml-hub/claude-config/blob/main/INSTRUCTIONS.md) | Compare the Mac's shared source with the published copy and check the clients' instruction links. |
-| General rules in tested cloud pilot repos | A generated excerpt from claude-config, not a new source | Follow [Shared instructions rollout](https://github.com/lovelaceaml-hub/claude-config/blob/main/docs/SHARED-INSTRUCTIONS-ROLLOUT.md). Check exact revisions in the canonical repo and the pilot. |
+| Shared rules in Cloud runtimes | Canonical source or this repository's verified snapshot | Follow the [shared instructions rollout](https://github.com/lovelaceaml-hub/claude-config/blob/main/docs/SHARED-INSTRUCTIONS-ROLLOUT.md) and verify the source loaded by a fresh session. |
 | Project and company workflows | The owning project's current instructions and task docs | Use the current request and owning project instructions. Keep company procedures with the company project. |
 | Claude cloud environment bootstrap | `cloud/setup.sh` in this repository, generated | Check the saved setting and a fresh session. Updating GitHub alone does not update a configured environment. |
 | Dot | Dot's private instruction settings; facts and task history stay in its private notes | Verify the saved instruction revision independently. A GitHub merge never edits Dot settings. |
