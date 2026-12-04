@@ -34,6 +34,12 @@ if len(headings) != len(set(headings)):
 for path in (ROOT / "rules/thin").glob("*.md"):
     if re.search(r"(?m)^## ", path.read_text(encoding="utf-8")):
         problems.append(f"Thin pointer contains a standing rule: {path.name}")
+for pointer in (
+    'ln -sfn INSTRUCTIONS.md "$HOME/.claude/CLAUDE.md"',
+    'ln -sfn ../.claude/INSTRUCTIONS.md "$HOME/.codex/AGENTS.md"',
+):
+    if pointer not in artifact:
+        problems.append("Generated setup must link client entry points to one installed copy")
 if subprocess.run(["bash", "-n", str(ROOT / "cloud/setup.sh")], check=False).returncode:
     problems.append("Generated setup is not valid shell")
 if problems:

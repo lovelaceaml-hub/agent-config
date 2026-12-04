@@ -3,7 +3,9 @@
 # Paste this whole file into the setup script of each Claude Code cloud environment. Codex cloud can't use it; see the README.
 set -e
 mkdir -p "$HOME/.claude" "$HOME/.codex"
-cat > "$HOME/.claude/CLAUDE.md" <<'EOF_ANTHONY_RULES'
+tmp="$(mktemp "$HOME/.claude/.instructions.XXXXXX")"
+trap 'rm -f "$tmp"' EXIT
+cat > "$tmp" <<'EOF_ANTHONY_RULES'
 # Anthony's standing defaults (Claude cloud setup)
 
 Use these shared defaults with the current request and the owning project's instructions. Anthony's direct request covers its ordinary follow-through across tools and handoffs. Continue through the relevant checks and delivery steps, adapting local procedures as needed.
@@ -29,5 +31,7 @@ These defaults apply across assistants and workspaces. Put project details in th
 - Run heavy jobs in the assigned Cloud environment. When heavy local work is needed, use low priority with `nice -n 19` and `taskpolicy -b`.
 - Use Media Studio for requested media, or the project's assigned production pipeline, and deliver the actual file. Verify browser saves and close finished task tabs. For spreadsheets, use live formulas, structured tables, and self-updating charts where appropriate, plain names with the year, and Anthony Lovelace as author. Verify totals and online Viewing mode.
 EOF_ANTHONY_RULES
-cp "$HOME/.claude/CLAUDE.md" "$HOME/.codex/AGENTS.md"
-echo "Anthony's standing rules installed for Claude Code and Codex."
+mv -f "$tmp" "$HOME/.claude/INSTRUCTIONS.md"
+ln -sfn INSTRUCTIONS.md "$HOME/.claude/CLAUDE.md"
+ln -sfn ../.claude/INSTRUCTIONS.md "$HOME/.codex/AGENTS.md"
+echo "Anthony's standing rules installed in this environment."

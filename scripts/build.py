@@ -13,13 +13,17 @@ script = f"""#!/bin/bash
 # Paste this whole file into the setup script of each Claude Code cloud environment. Codex cloud can't use it; see the README.
 set -e
 mkdir -p "$HOME/.claude" "$HOME/.codex"
-cat > "$HOME/.claude/CLAUDE.md" <<'{MARK}'
+tmp="$(mktemp "$HOME/.claude/.instructions.XXXXXX")"
+trap 'rm -f "$tmp"' EXIT
+cat > "$tmp" <<'{MARK}'
 {PREFACE.rstrip()}
 
 {RULES.rstrip()}
 {MARK}
-cp "$HOME/.claude/CLAUDE.md" "$HOME/.codex/AGENTS.md"
-echo "Anthony's standing rules installed for Claude Code and Codex."
+mv -f "$tmp" "$HOME/.claude/INSTRUCTIONS.md"
+ln -sfn INSTRUCTIONS.md "$HOME/.claude/CLAUDE.md"
+ln -sfn ../.claude/INSTRUCTIONS.md "$HOME/.codex/AGENTS.md"
+echo "Anthony's standing rules installed in this environment."
 """
 out = ROOT / "cloud" / "setup.sh"
 out.write_text(script)
