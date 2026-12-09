@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Mac only: record whether the paths and skills named in the rules still exist, and the size of the pointer files.
 
-Cloud checks cannot see the Mac's own files, so scripts/sync.sh runs this and commits rules/mac-inventory.json.
+Cloud checks cannot see the Mac's own files, so run this on the Mac (scripts/sync.sh does not) and commit
+rules/mac-inventory.json; scripts/rules-tidy.py reads it while it is newer than
+inventory_max_age_days in config/rules-tidy.json.
 It stores only paths and skill names already written in the rules. Standard library only.
 """
 import datetime
