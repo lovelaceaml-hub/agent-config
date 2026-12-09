@@ -54,9 +54,10 @@ for r in $public; do issues+=("PUBLIC repo: lovelaceaml-hub/$r"); done
   if [ ${#issues[@]} -eq 0 ]; then echo "All projects are on GitHub, private and pushed."; else printf '%s\n' "${issues[@]}"; fi
 } > "$REPORT"
 
-ok=true; [ ${#issues[@]} -eq 0 ] || ok=false
-printf '{"job":"github-check","ts":"%s","ok":true,"detail":"%s issue(s)"}\n' "$(date '+%Y-%m-%d %H:%M:%S')" "${#issues[@]}" >> "$HEARTBEATS"
-if [ "$ok" = false ]; then
+# "ok" means the check itself ran; found items mark the line "attention", which the fleet check shows without a failure alert.
+status=""; [ ${#issues[@]} -eq 0 ] || status=',"status":"attention"'
+printf '{"job":"github-check","ts":"%s","ok":true%s,"detail":"%s issue(s)"}\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$status" "${#issues[@]}" >> "$HEARTBEATS"
+if [ -n "$status" ]; then
   osascript -e "display notification \"${#issues[@]} item(s) need attention. See ~/Automation/github-check/latest.txt\" with title \"GitHub check\"" >/dev/null 2>&1
 fi
 cat "$REPORT"
