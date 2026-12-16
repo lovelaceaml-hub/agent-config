@@ -2,7 +2,8 @@
 
 ## Current state
 
-- Canonical source: [claude-config 4427a41](https://github.com/lovelaceaml-hub/claude-config/blob/4427a41f54d8b7810ef7738d61cddc8950760eb5/INSTRUCTIONS.md). The generated snapshot matches this exact Git blob.
+- Canonical source [claude-config 369a1c3](https://github.com/lovelaceaml-hub/claude-config/blob/main/INSTRUCTIONS.md). See `rules/source.json` for the exact commit and blob. The December 16 snapshot includes the standing design review workflow and the storage boundary for personal files and work data.
+- The authorized storage sentence is the only exclusion from the work procedure scan. The generated setup is tested separately from hosted template adoption.
 - The generated Claude Cloud installer writes one combined instructions file. Claude Code and a co-located Codex client use short links to it. Separate Codex Cloud jobs use the target repo's instructions; this installer does not change them.
 - The snapshot check and repeated installation into a fresh temporary home passed. A repository update does not change any already-saved cloud template or in-flight job; verify template readback and a fresh session separately.
 

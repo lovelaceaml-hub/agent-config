@@ -26,7 +26,10 @@ marker = "EOF_ANTHONY_RULES"
 emitted = artifact.partition(f"<<'{marker}'\n")[2].partition(f"\n{marker}\n")[0]
 if emitted != preface.rstrip() + "\n\n" + body.rstrip():
     problems.append("Generated setup must contain the exact snapshot plus cloud preface")
-if re.search(r"\b(?:optimu\s*medicine|advance\s*claim|om[ -]+rcm|payer|patient)\b", emitted, re.I):
+# The shared file names the work storage boundary. Exempt only this exact
+# routing sentence. Continue scanning the entire remainder, including its line.
+routing = "Work data stays in the OptimuMedicine OneDrive, code in Git, keys in a password store."
+if re.search(r"\b(?:optimu\s*medicine|advance\s*claim|om[ -]+rcm|payer|patient)\b", emitted.replace(routing, "", 1), re.I):
     problems.append("Work-only instructions in the general cloud copy")
 headings = re.findall(r"(?m)^## .+$", body)
 if len(headings) != len(set(headings)):
